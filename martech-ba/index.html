@@ -1245,8 +1245,390 @@ figure[data-view="geo"] .only-seo { display: none; }
   dominant-baseline: central;
 }
 
+/* Obsidian Interactive Knowledge & Formula Graph */
+.og-shell {
+  margin-block: var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--r-2);
+  overflow: hidden;
+}
+.og-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 55%, var(--surface));
+}
+.og-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+.og-mode-group, .og-cluster-row, .og-zoom-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+.og-search-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+.og-search-input {
+  flex: 1 1 220px;
+  max-width: 360px;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--r-1);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--t-small);
+}
+.og-search-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.og-tool-btn {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-1);
+  border: 1px solid var(--border-bright);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+.og-tool-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+.og-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(260px, 1fr);
+  min-height: 540px;
+}
+@media (max-width: 960px) {
+  .og-stage-grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+}
+.og-canvas-wrap {
+  position: relative;
+  background-color: var(--bg);
+  background-image: radial-gradient(color-mix(in srgb, var(--border-bright) 48%, transparent) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+  min-height: 480px;
+  touch-action: none;
+}
+@media (max-width: 960px) {
+  .og-canvas-wrap {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    min-height: 390px;
+  }
+}
+.og-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  user-select: none;
+  cursor: grab;
+}
+@media (max-width: 960px) {
+  .og-svg {
+    min-height: 390px;
+  }
+}
+.og-svg.is-panning {
+  cursor: grabbing;
+}
+.og-edge {
+  fill: none;
+  stroke: var(--border-bright);
+  stroke-width: 1.5;
+  opacity: 0.6;
+  transition: opacity 180ms ease, stroke 180ms ease, stroke-width 180ms ease;
+}
+.og-edge.is-dim {
+  opacity: 0.1;
+}
+.og-edge.is-active {
+  stroke: var(--accent);
+  stroke-width: 2.4;
+  opacity: 1;
+}
+.og-edge.is-in {
+  stroke: var(--bar-1);
+  stroke-width: 2.4;
+  opacity: 1;
+}
+.og-edge.is-out {
+  stroke: var(--accent);
+  stroke-width: 2.4;
+  opacity: 1;
+}
+.og-edge-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: var(--text);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.og-edge-label.is-visible {
+  opacity: 1;
+}
+.og-pulse {
+  fill: var(--accent);
+  pointer-events: none;
+}
+.og-pulse.is-in {
+  fill: var(--bar-1);
+}
+.og-node {
+  cursor: grab;
+  transition: opacity 180ms ease;
+}
+.og-node:active {
+  cursor: grabbing;
+}
+.og-node.is-dim {
+  opacity: 0.18;
+}
+.og-node .og-halo {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.og-node.is-selected .og-halo {
+  opacity: 0.9;
+}
+.og-node .og-pill {
+  fill: var(--surface);
+  stroke: var(--border-bright);
+  stroke-width: 1.75;
+  transition: stroke 160ms ease, fill 160ms ease, stroke-width 160ms ease;
+}
+.og-node[data-grp="input"] .og-pill,
+.og-node[data-grp="chan"] .og-pill { stroke: var(--bar-1); }
+.og-node[data-grp="rate"] .og-pill,
+.og-node[data-grp="track"] .og-pill { stroke: var(--bar-2); }
+.og-node[data-grp="cost"] .og-pill,
+.og-node[data-grp="metric"] .og-pill { stroke: var(--accent); }
+.og-node[data-grp="quality"] .og-pill,
+.og-node[data-grp="sys"] .og-pill { stroke: var(--bar-3); }
+.og-node[data-grp="ba"] .og-pill { stroke: var(--ok); }
+.og-node.is-selected .og-pill {
+  fill: var(--accent-dim);
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+.og-node.is-neighbor .og-pill {
+  stroke-width: 2.25;
+}
+.og-node .og-dot {
+  pointer-events: none;
+}
+.og-node[data-grp="input"] .og-dot,
+.og-node[data-grp="chan"] .og-dot { fill: var(--bar-1); }
+.og-node[data-grp="rate"] .og-dot,
+.og-node[data-grp="track"] .og-dot { fill: var(--bar-2); }
+.og-node[data-grp="cost"] .og-dot,
+.og-node[data-grp="metric"] .og-dot { fill: var(--accent); }
+.og-node[data-grp="quality"] .og-dot,
+.og-node[data-grp="sys"] .og-dot { fill: var(--bar-3); }
+.og-node[data-grp="ba"] .og-dot { fill: var(--ok); }
+.og-node .og-lbl {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: var(--text);
+  text-anchor: start;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+.og-hint-bar {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: var(--r-1);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  pointer-events: none;
+}
+.og-inspector {
+  padding: var(--s-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  background: var(--surface);
+}
+.og-ins-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.og-ins-badge {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--r-1);
+  background: var(--accent-dim);
+  color: var(--text);
+  border: 1px solid var(--border-bright);
+}
+.og-ins-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.og-ins-sub {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.og-formula-box {
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-1);
+  background: var(--accent-dim);
+  border-left: 3px solid var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.og-ins-desc {
+  margin: 0;
+  font-size: var(--t-small);
+  color: var(--text);
+  line-height: 1.55;
+}
+.og-ins-tip {
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-1);
+  background: var(--bg);
+  border: 1px dashed var(--border-bright);
+  font-size: 12.5px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+.og-rel-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+.og-rel-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+}
+.og-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.og-rel-chip {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 3px 8px;
+  border-radius: var(--r-1);
+  border: 1px solid var(--border-bright);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+.og-rel-chip:hover {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+.og-rel-chip.is-in {
+  border-left: 3px solid var(--bar-1);
+}
+.og-rel-chip.is-out {
+  border-left: 3px solid var(--accent);
+}
+.og-ins-jump {
+  margin-top: auto;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-1);
+  border: 1px solid var(--accent);
+  background: var(--accent-dim);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: background var(--fast) var(--ease);
+}
+.og-ins-jump:hover {
+  background: color-mix(in srgb, var(--accent) 24%, var(--surface));
+}
+.og-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-4);
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-dim);
+  background: color-mix(in srgb, var(--bg) 50%, var(--surface));
+}
+.og-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.og-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+@media (prefers-reduced-motion: reduce) {
+  .og-pulse { display: none; }
+}
+
 @media print {
-  .sim-grid, .toggle-bar, .filter-row, .dict-controls, .dict-jump-btn, .theme-btn, #study-reset, .vault-search, .toc-qs-btn, .qs-modal-backdrop { display: none; }
+  .sim-grid, .toggle-bar, .filter-row, .dict-controls, .dict-jump-btn, .theme-btn, #study-reset, .vault-search, .toc-qs-btn, .qs-modal-backdrop, .og-toolbar, .og-hint-bar, .og-ins-jump { display: none; }
 }
 </style>
 </head>
@@ -1266,6 +1648,7 @@ figure[data-view="geo"] .only-seo { display: none; }
   </button>
   <div>
     <a href="#ban-do-he-sinh-thai">1. Bản đồ hệ sinh thái</a>
+    <a class="sub" href="#do-thi-tri-thuc">Đồ thị Công thức &amp; Khái niệm</a>
     <a href="#tu-dien-digital-marketing">2. Từ điển 56 Thuật ngữ</a>
     <a class="sub" href="#cdp-vs-crm">CDP khác gì CRM?</a>
     <a class="sub" href="#seo-geo-ads">Cơ chế SEO &amp; GEO</a>
@@ -1303,7 +1686,7 @@ figure[data-view="geo"] .only-seo { display: none; }
     <div class="vault-top">
       <div class="vault-meta">
         <span>VAULT: fpt-schools-ba-digital</span>
-        <span>10 mô-đun · 15 sơ đồ</span>
+        <span>10 mô-đun · 15 sơ đồ · Graph View</span>
         <span>56 thuật ngữ chuẩn ngành</span>
       </div>
       <div class="vault-actions">
@@ -1461,6 +1844,77 @@ figure[data-view="geo"] .only-seo { display: none; }
       </div>
       <figcaption><span class="fig-n">Fig. 1</span>Hệ sinh thái Digital Marketing FPT Schools nối 4 chặng: thu hút phụ huynh qua Ads/SEO/GEO, thu Lead tại Website, hợp nhất tại CDP, và chuyển cho đội tuyển sinh xử lý trên CRM.</figcaption>
     </figure>
+
+    <h3 id="do-thi-tri-thuc">Đồ thị Liên kết Công thức &amp; Khái niệm (Obsidian Graph View)</h3>
+    <p>Bấm hoặc di chuột vào bất kỳ nút nào để làm sáng toàn bộ <b>nhánh công thức đầu vào</b> (màu xanh) và <b>chỉ số/hệ thống chịu tác động</b> (màu cam). Bạn có thể <b>kéo thả từng nút</b> để tự sắp xếp lại bản đồ tư duy, hoặc chuyển giữa 2 góc nhìn <b>Bản đồ Công thức</b> và <b>Đồ thị Khái niệm</b>.</p>
+
+    <div class="og-shell" id="obsidian-graph" aria-label="Đồ thị tương tác liên kết công thức và khái niệm kiểu Obsidian">
+      <div class="og-toolbar">
+        <div class="og-top-row">
+          <div class="og-mode-group" role="group" aria-label="Chọn chế độ đồ thị">
+            <button type="button" class="toggle-btn" id="og-mode-formulas" data-og-mode="formulas" aria-pressed="true">Bản đồ Công thức (20 nút)</button>
+            <button type="button" class="toggle-btn" id="og-mode-concepts" data-og-mode="concepts" aria-pressed="false">Đồ thị Khái niệm (26 nút)</button>
+          </div>
+          <div class="og-zoom-group" role="group" aria-label="Điều khiển góc nhìn đồ thị">
+            <button type="button" class="og-tool-btn" id="og-zoom-out" aria-label="Thu nhỏ đồ thị">−</button>
+            <button type="button" class="og-tool-btn" id="og-zoom-in" aria-label="Phóng to đồ thị">+</button>
+            <button type="button" class="og-tool-btn" id="og-center" aria-label="Căn giữa đồ thị">Căn giữa</button>
+            <button type="button" class="og-tool-btn" id="og-reset" aria-label="Đặt lại vị trí nút">Đặt lại vị trí</button>
+          </div>
+        </div>
+        <div class="og-search-wrap">
+          <input type="search" id="og-search-input" class="og-search-input" autocomplete="off" spellcheck="false" placeholder="Tìm nhanh nút trên đồ thị: CAC, ROAS, CTR, CAPI, CDP, DLQ, Bounce…" aria-label="Tìm nút trên đồ thị">
+          <div class="og-cluster-row" id="og-cluster-row" role="group" aria-label="Lọc cụm nút trên đồ thị"></div>
+        </div>
+      </div>
+
+      <div class="og-stage-grid">
+        <div class="og-canvas-wrap" id="og-canvas-wrap">
+          <svg id="og-svg" class="og-svg" viewBox="0 0 820 560" role="img" aria-label="Đồ thị tương tác liên kết công thức và khái niệm Digital Marketing">
+            <defs>
+              <marker id="og-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--border-bright)"/>
+              </marker>
+              <marker id="og-arrow-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--bar-1)"/>
+              </marker>
+              <marker id="og-arrow-out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="var(--accent)"/>
+              </marker>
+            </defs>
+            <g id="og-viewport">
+              <g id="og-edges-layer"></g>
+              <g id="og-pulses-layer" aria-hidden="true"></g>
+              <g id="og-edge-labels-layer"></g>
+              <g id="og-nodes-layer"></g>
+            </g>
+          </svg>
+          <div class="og-hint-bar">Bấm nút để ghim nhánh · Kéo nút để sắp xếp · Kéo nền để di chuyển</div>
+        </div>
+
+        <aside class="og-inspector" id="og-inspector" aria-live="polite" aria-label="Chi tiết nút đang chọn trên đồ thị">
+          <div class="og-ins-head">
+            <span class="og-ins-badge" id="og-ins-badge">Chi phí · Công thức</span>
+            <h4 class="og-ins-title" id="og-ins-title">Paid CAC</h4>
+            <p class="og-ins-sub" id="og-ins-sub">Paid Customer Acquisition Cost</p>
+          </div>
+          <div class="og-formula-box" id="og-ins-formula">Paid CAC = Ad Spend / Số HS nhập học</div>
+          <p class="og-ins-desc" id="og-ins-desc"></p>
+          <p class="og-ins-tip" id="og-ins-tip"></p>
+          <div class="og-rel-block" id="og-ins-in-block">
+            <span class="og-rel-title">← Đầu vào tạo nên (bấm để truy ngược)</span>
+            <div class="og-chip-list" id="og-ins-in-list"></div>
+          </div>
+          <div class="og-rel-block" id="og-ins-out-block">
+            <span class="og-rel-title">→ Liên kết / Tác động tới (bấm để đi tiếp)</span>
+            <div class="og-chip-list" id="og-ins-out-list"></div>
+          </div>
+          <button type="button" class="og-ins-jump" id="og-ins-jump">Mở chi tiết trong Từ điển / Sơ đồ →</button>
+        </aside>
+      </div>
+
+      <div class="og-legend" id="og-legend"></div>
+    </div>
   </section>
 
   <section id="tu-dien-digital-marketing">
@@ -1486,7 +1940,7 @@ figure[data-view="geo"] .only-seo { display: none; }
       </div>
     </div>
 
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng từ điển 46 thuật ngữ Digital Marketing và BA chuẩn ngành">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng từ điển 56 thuật ngữ Digital Marketing và Systems BA chuẩn ngành">
       <div class="ve-table">
         <table id="dict-table">
           <thead>
@@ -3996,6 +4450,7 @@ figure[data-view="geo"] .only-seo { display: none; }
   const qsResults = document.getElementById('vault-search-results');
   const CONCEPTS = [
     { title: 'Bản đồ hệ sinh thái Digital Marketing', tag: '01 · Tổng quan', sub: '4 chặng: Thu hút → Điểm chạm → Lõi dữ liệu → Tuyển sinh', target: 'ban-do-he-sinh-thai', kw: 'he sinh thai tong quan duong ong ads seo geo web cdp crm dashboard' },
+    { title: 'Đồ thị Liên kết Công thức & Khái niệm (Obsidian Graph View)', tag: '01 · Graph View', sub: 'Tương tác kéo thả đồ thị liên kết 20 nút công thức & 26 nút khái niệm', target: 'do-thi-tri-thuc', kw: 'graph do thi ban do cong thuc lien ket obsidian tuong tac keo tha node cpm ctr cpc cpl cr cac roas roi' },
     { title: 'Bảng Từ Điển 56 Thuật Ngữ Digital Marketing & Systems BA (A–Z)', tag: '02 · Từ điển', sub: 'Tra cứu không dấu + lọc 5 nhóm + link tới 15 sơ đồ', target: 'tu-dien-digital-marketing', kw: 'tu dien 56 thuat ngu viet tat glossary a-z systems ba' },
     { title: 'CDP khác gì CRM?', tag: '02 · So sánh', sub: 'Câu hỏi phỏng vấn xác suất cao nhất: Hệ thống 360° vs Con người Pipeline', target: 'cdp-vs-crm', kw: 'cdp vs crm so sanh phan biet khac nhau 360 an danh pipeline' },
     { title: 'Cơ chế SEO (4 bước + 3 trụ cột) & GEO AI Search', tag: '02 · SEO & GEO', sub: 'Crawl → Index → Rank → Click & chuyển đổi góc nhìn GEO', target: 'fig-seo-mechanics', kw: 'seo geo google search central crawl index rank technical on-page off-page ai search' },
@@ -4043,14 +4498,14 @@ figure[data-view="geo"] .only-seo { display: none; }
   });
 
   const QUICK_PICKS = [
+    'do-thi-tri-thuc',
     'fig-seo-mechanics',
     'fig-campaign-lifecycle',
     'fig-tofu-mofu-bofu',
     'cdp-vs-crm',
     'fig-pixel-capi',
     'term-bounce-rate',
-    'term-roi-roas',
-    'fig-security'
+    'term-roi-roas'
   ];
 
   function splitWords(normStr) {
@@ -4328,6 +4783,878 @@ figure[data-view="geo"] .only-seo { display: none; }
         closeModalQs(true);
       }
     });
+  }
+
+  /* =========================================================================
+     OBSIDIAN INTERACTIVE KNOWLEDGE & FORMULA GRAPH VIEW
+     ========================================================================= */
+  const ogSvg = document.getElementById('og-svg');
+  if (ogSvg) {
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const viewportEl = document.getElementById('og-viewport');
+    const edgesLayer = document.getElementById('og-edges-layer');
+    const pulsesLayer = document.getElementById('og-pulses-layer');
+    const labelsLayer = document.getElementById('og-edge-labels-layer');
+    const nodesLayer = document.getElementById('og-nodes-layer');
+    const clusterRow = document.getElementById('og-cluster-row');
+    const legendEl = document.getElementById('og-legend');
+    const searchInput = document.getElementById('og-search-input');
+    const modeBtns = document.querySelectorAll('[data-og-mode]');
+
+    const insBadge = document.getElementById('og-ins-badge');
+    const insTitle = document.getElementById('og-ins-title');
+    const insSub = document.getElementById('og-ins-sub');
+    const insFormula = document.getElementById('og-ins-formula');
+    const insDesc = document.getElementById('og-ins-desc');
+    const insTip = document.getElementById('og-ins-tip');
+    const insInBlock = document.getElementById('og-ins-in-block');
+    const insInList = document.getElementById('og-ins-in-list');
+    const insOutBlock = document.getElementById('og-ins-out-block');
+    const insOutList = document.getElementById('og-ins-out-list');
+    const insJump = document.getElementById('og-ins-jump');
+
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function ogNorm(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/\bty\b/g, 'ti')
+        .replace(/\bky\b/g, 'ki')
+        .trim();
+    }
+
+    const GRAPH_DATA = {
+      formulas: {
+        defaultSelected: 'f-paid-cac',
+        clusters: [
+          { id: 'all', label: 'Tất cả (20)' },
+          { id: 'input', label: 'Biến đầu vào', color: 'var(--bar-1)' },
+          { id: 'rate', label: 'Tỉ lệ chuyển đổi', color: 'var(--bar-2)' },
+          { id: 'cost', label: 'Chỉ số chi phí', color: 'var(--accent)' },
+          { id: 'quality', label: 'Hiệu quả & Chất lượng', color: 'var(--bar-3)' }
+        ],
+        nodes: [
+          { id: 'f-impr', label: 'Impression', full: 'Lượt hiển thị (Impressions)', grp: 'input', x: 88, y: 74,
+            formula: 'Đầu vào đo từ nền tảng Ads / Search Console',
+            desc: 'Tổng số lần quảng cáo hoặc kết quả tìm kiếm xuất hiện trên màn hình người dùng (1 người thấy 3 lần = 3 Impressions, nhưng Reach = 1).',
+            tip: 'Mẹo nhớ: Impression nằm ở MẪU SỐ của cả CPM lẫn CTR.', target: 'term-imp-reach', resetDict: true },
+          { id: 'f-click', label: 'Click', full: 'Lượt bấm (Clicks)', grp: 'input', x: 88, y: 170,
+            formula: 'Click = Impression × CTR',
+            desc: 'Tổng số lượt phụ huynh bấm vào mẫu quảng cáo hoặc link kết quả tìm kiếm để vào Landing Page.',
+            tip: 'Mẹo nhớ: Click là cầu nối từ tầng Nhận biết sang Website.', target: 'term-ctr', resetDict: true },
+          { id: 'f-spend', label: 'Ad Spend', full: 'Ngân sách Quảng cáo (Paid Media Spend)', grp: 'input', x: 88, y: 274,
+            formula: 'Đầu vào chi phí trực tiếp trả cho Google / Meta / TikTok',
+            desc: 'Tổng số tiền chi trực tiếp cho nền tảng quảng cáo trong một chiến dịch hoặc kỳ báo cáo.',
+            tip: 'Mẹo nhớ: Ad Spend là TỬ SỐ của mọi chỉ số chi phí (CPM, CPC, CPL, Paid CAC) và là MẪU SỐ của ROAS.', target: 'fig-funnel-sim' },
+          { id: 'f-lead-ads', label: 'Lead (Ads)', full: 'Lead thô / Gross Lead trên Ads', grp: 'input', x: 88, y: 380,
+            formula: 'Lead (Ads) = Click × LP CVR',
+            desc: 'Tổng số lượt gửi form hoặc nhắn tin được ghi nhận trên nền tảng quảng cáo (chưa lọc trùng SĐT hay spam).',
+            tip: 'Mẹo nhớ: Luôn phân biệt Gross Lead (trên Ads) với Unique Lead (trên CRM) để khỏi tranh cãi lệch số.', target: 'term-lead', resetDict: true },
+          { id: 'f-sessions', label: 'Sessions', full: 'Phiên truy cập Website (GA4 Sessions)', grp: 'input', x: 88, y: 484,
+            formula: 'Tổng phiên = Engaged Sessions + Non-engaged Sessions',
+            desc: 'Mỗi lần người dùng vào website tương tác trong một khoảng thời gian liên tục được GA4 tính là 1 phiên (Session).',
+            tip: 'Mẹo nhớ: Từ GA4, phiên có tương tác (>= 10 giây, có conversion, hoặc >= 2 pageview) dùng để tính Engagement Rate và Bounce Rate.', target: 'term-ga4', resetDict: true },
+
+          { id: 'f-cpm', label: 'CPM', full: 'Cost Per Mille (Chi phí / 1.000 hiển thị)', grp: 'cost', x: 278, y: 64,
+            formula: 'CPM = (Ad Spend / Impression) × 1.000',
+            desc: 'Số tiền phải trả để quảng cáo hiển thị đủ 1.000 lần; chỉ số đo độ đắt/rẻ ở tầng phủ thương hiệu (TOFU).',
+            tip: 'Mẹo nhớ: "Mille" tiếng Latin = 1.000. CPM tăng mạnh vào mùa cao điểm tuyển sinh.', target: 'term-cpm', resetDict: true },
+          { id: 'f-ctr', label: 'CTR', full: 'Click-Through Rate (Tỉ lệ bấm)', grp: 'rate', x: 278, y: 148,
+            formula: 'CTR = (Click / Impression) × 100%',
+            desc: 'Tỉ lệ người nhìn thấy quảng cáo hoặc bài SEO và quyết định bấm vào; phản ánh sức hút của tiêu đề, ảnh và tệp đối tượng.',
+            tip: 'Mẹo nhớ: CTR cao thường kéo CPC giảm vì nền tảng đánh giá mẫu quảng cáo liên quan tốt.', target: 'term-ctr', resetDict: true },
+          { id: 'f-cpc', label: 'CPC', full: 'Cost Per Click (Chi phí / 1 lượt bấm)', grp: 'cost', x: 278, y: 232,
+            formula: 'CPC = Ad Spend / Click (= CPM / [1.000 × CTR])',
+            desc: 'Chi phí trung bình cho mỗi lượt phụ huynh bấm vào quảng cáo để ghé Landing Page.',
+            tip: 'Mẹo nhớ: Muốn giảm CPC → tối ưu mẫu quảng cáo để tăng CTR hoặc mở rộng tệp ít cạnh tranh hơn.', target: 'term-cpc', resetDict: true },
+          { id: 'f-cpl', label: 'CPL', full: 'Cost Per Lead (Chi phí / 1 Lead)', grp: 'cost', x: 278, y: 318,
+            formula: 'CPL = Ad Spend / Tổng Lead (= CPC / LP CVR)',
+            desc: 'Chi phí quảng cáo trung bình để thu được 1 thông tin liên hệ (SĐT/Email) của phụ huynh quan tâm.',
+            tip: 'Mẹo nhớ: CPL rẻ chưa chắc đã tốt nếu Lead rác/trùng nhiều — phải nhìn kèm CR và Paid CAC!', target: 'term-cpl', resetDict: true },
+          { id: 'f-lp-cvr', label: 'LP CVR', full: 'Landing Page Conversion Rate', grp: 'rate', x: 278, y: 402,
+            formula: 'LP CVR = (Lead / Click) × 100%',
+            desc: 'Tỉ lệ khách bấm vào trang đích rồi hoàn tất điền Form; đo trực tiếp chất lượng UX, tốc độ tải trang và độ thuyết phục nội dung.',
+            tip: 'Mẹo nhớ: Tăng LP CVR gấp đôi = giảm CPL còn một nửa mà không cần sửa quảng cáo.', target: 'term-lp', resetDict: true },
+          { id: 'f-bounce', label: 'Bounce Rate', full: 'Tỉ lệ thoát chuẩn GA4', grp: 'quality', x: 278, y: 486,
+            formula: 'GA4 Bounce Rate = 100% − Engagement Rate',
+            desc: 'Chuẩn GA4: tỉ lệ phiên KHÔNG tương tác (<10 giây, không có sự kiện chính, <2 lượt xem trang). Khác định nghĩa Universal Analytics cũ.',
+            tip: 'Mẹo nhớ: Trang tải chậm hoặc quảng cáo sai kỳ vọng → Bounce Rate tăng vọt → LP CVR lao dốc.', target: 'term-bounce-rate', resetDict: true },
+
+          { id: 'f-cr', label: 'CR (CVR)', full: 'Conversion Rate (Tỉ lệ chốt nhập học)', grp: 'rate', x: 486, y: 120,
+            formula: 'CR = (Số HS nhập học / Lead sạch CRM) × 100%',
+            desc: 'Tỉ lệ chuyển hóa từ Lead sạch (hoặc SQL) thành học sinh chính thức nhập học; đo cả chất lượng tệp Ads lẫn kỹ năng đội tuyển sinh.',
+            tip: 'Mẹo nhớ: Nhập học tăng 2 cách — tăng Lead sạch hoặc tăng CR.', target: 'term-cr', resetDict: true },
+          { id: 'f-enrolled', label: 'Nhập học', full: 'Học sinh nhập học thực tế (Enrolled)', grp: 'input', x: 486, y: 226,
+            formula: 'Nhập học = Lead sạch × CR',
+            desc: 'Đích đến kinh doanh cuối cùng trên CRM sau khi tư vấn viên gọi điện, đón phụ huynh tham quan (SQL) và hoàn tất thủ tục.',
+            tip: 'Mẹo nhớ: Tín hiệu "Đã nhập học" nên bắn ngược về Ads qua CAPI để thuật toán tối ưu đúng tệp chất lượng.', target: 'fig-lead-tiers' },
+          { id: 'f-lead-crm', label: 'Lead sạch', full: 'Unique Lead / MQL sạch trên CRM', grp: 'input', x: 486, y: 344,
+            formula: 'Lead sạch = Lead (Ads) × Tỉ lệ đối soát',
+            desc: 'Số hồ sơ phụ huynh hợp lệ sau khi CDP đã loại bỏ trùng lặp SĐT, spam và phân luồng đúng về CRM từng cơ sở.',
+            tip: 'Mẹo nhớ: BA giữ tốt Webhook/Retry/DLQ + lọc trùng sạch sẽ tăng trực tiếp Lead sạch mà không tốn thêm 1 đồng Ads.', target: 'fig-funnel-sim' },
+          { id: 'f-recon', label: 'Đối soát', full: 'Lead Reconciliation Rate (Tỉ lệ đối soát)', grp: 'quality', x: 486, y: 454,
+            formula: 'Tỉ lệ đối soát = (Lead sạch CRM / Lead Ads) × 100%',
+            desc: 'Đo độ khớp dữ liệu giữa nền tảng quảng cáo và CRM; nếu tụt dưới 85% cần kiểm tra ngay rớt API/Webhook, trùng Lead hoặc lệch ngày.',
+            tip: 'Mẹo nhớ: Đừng nhầm với CAPI Event Match Quality (điểm khớp danh tính trên Meta/Google).', target: 'term-match-rate', resetDict: true },
+
+          { id: 'f-rev', label: 'Doanh thu', full: 'Doanh thu từ chiến dịch (Revenue)', grp: 'input', x: 702, y: 74,
+            formula: 'Doanh thu = Số HS nhập học × Học phí bình quân',
+            desc: 'Tổng doanh thu học phí hoặc giá trị đơn hàng mang lại từ nhóm khách hàng chuyển đổi thành công.',
+            tip: 'Mẹo nhớ: Doanh thu là TỬ SỐ của ROAS và cơ sở tính Lợi nhuận ròng của ROI.', target: 'term-roi-roas', resetDict: true },
+          { id: 'f-paid-cac', label: 'Paid CAC', full: 'Paid Customer Acquisition Cost', grp: 'cost', x: 702, y: 174,
+            formula: 'Paid CAC = Ad Spend / Số HS nhập học (= CPL / [Đối soát × CR])',
+            desc: 'Chi phí quảng cáo thuần để tuyển được 1 học sinh nhập học. Thể hiện trực tiếp hiệu quả đường ống từ Ads → CDP → CRM.',
+            tip: 'Mẹo nhớ: Công thức vàng nối cả chuỗi — giảm rớt Lead (tăng Đối soát) sẽ kéo Paid CAC giảm ngay lập tức!', target: 'term-cac', resetDict: true },
+          { id: 'f-full-cac', label: 'Full CAC', full: 'Full CAC (Chi phí thu hút toàn phần)', grp: 'cost', x: 702, y: 278,
+            formula: 'Full CAC = (Ad Spend + Lương/Tool MKT & Sale) / HS nhập học',
+            desc: 'Tổng chi phí thực sự của cả bộ máy (quảng cáo + nhân sự + phần mềm CDP/CRM + sự kiện) chia cho số học sinh nhập học.',
+            tip: 'Mẹo nhớ: Khi phỏng vấn, chủ động phân biệt Paid CAC và Full CAC sẽ ghi điểm tư duy kinh doanh rất mạnh.', target: 'term-cac', resetDict: true },
+          { id: 'f-roas', label: 'ROAS', full: 'Return on Ad Spend', grp: 'quality', x: 702, y: 386,
+            formula: 'ROAS = Doanh thu từ Ads / Ad Spend',
+            desc: 'Đo 1 đồng tiền quảng cáo mang về bao nhiêu đồng doanh thu (ví dụ ROAS = 4x nghĩa là bỏ 100tr Ads thu về 400tr doanh thu).',
+            tip: 'Mẹo nhớ: ROAS chỉ tính riêng tiền Ads (góc nhìn team chạy Ads), chưa trừ chi phí vận hành trường.', target: 'term-roi-roas', resetDict: true },
+          { id: 'f-roi', label: 'ROI', full: 'Return on Investment (Tỉ suất sinh lời ròng)', grp: 'quality', x: 702, y: 486,
+            formula: 'ROI = (Lợi nhuận ròng / Tổng chi phí đầu tư) × 100%',
+            desc: 'Đo lợi nhuận thực sự còn lại sau khi đã trừ mọi chi phí (Ads, nhân sự, hạ tầng, vận hành) so với tổng vốn bỏ ra.',
+            tip: 'Mẹo nhớ: ROAS cao vẫn có thể ROI âm nếu chi phí vận hành hoặc Full CAC quá lớn.', target: 'term-roi-roas', resetDict: true }
+        ],
+        edges: [
+          { from: 'f-impr', to: 'f-cpm', rel: 'mẫu số' },
+          { from: 'f-spend', to: 'f-cpm', rel: 'tử số' },
+          { from: 'f-impr', to: 'f-ctr', rel: 'mẫu số' },
+          { from: 'f-click', to: 'f-ctr', rel: 'tử số' },
+          { from: 'f-spend', to: 'f-cpc', rel: 'tử số' },
+          { from: 'f-click', to: 'f-cpc', rel: 'mẫu số' },
+          { from: 'f-ctr', to: 'f-cpc', rel: 'kéo giảm' },
+          { from: 'f-spend', to: 'f-cpl', rel: 'tử số' },
+          { from: 'f-lead-ads', to: 'f-cpl', rel: 'mẫu số' },
+          { from: 'f-cpc', to: 'f-cpl', rel: '÷ LP CVR' },
+          { from: 'f-click', to: 'f-lp-cvr', rel: 'mẫu số' },
+          { from: 'f-lead-ads', to: 'f-lp-cvr', rel: 'tử số' },
+          { from: 'f-lp-cvr', to: 'f-cpl', rel: 'kéo giảm' },
+          { from: 'f-sessions', to: 'f-bounce', rel: 'đo phiên' },
+          { from: 'f-bounce', to: 'f-lp-cvr', rel: 'tỉ lệ nghịch' },
+          { from: 'f-lead-ads', to: 'f-lead-crm', rel: 'lọc trùng' },
+          { from: 'f-lead-ads', to: 'f-recon', rel: 'mẫu số' },
+          { from: 'f-lead-crm', to: 'f-recon', rel: 'tử số' },
+          { from: 'f-lead-crm', to: 'f-enrolled', rel: '× CR' },
+          { from: 'f-cr', to: 'f-enrolled', rel: 'tỉ lệ chốt' },
+          { from: 'f-lead-crm', to: 'f-cr', rel: 'mẫu số' },
+          { from: 'f-enrolled', to: 'f-cr', rel: 'tử số' },
+          { from: 'f-spend', to: 'f-paid-cac', rel: 'tử số' },
+          { from: 'f-enrolled', to: 'f-paid-cac', rel: 'mẫu số' },
+          { from: 'f-cpl', to: 'f-paid-cac', rel: '÷ CR' },
+          { from: 'f-recon', to: 'f-paid-cac', rel: 'giảm lãng phí' },
+          { from: 'f-paid-cac', to: 'f-full-cac', rel: '+ vận hành' },
+          { from: 'f-enrolled', to: 'f-rev', rel: '× học phí' },
+          { from: 'f-rev', to: 'f-roas', rel: 'tử số' },
+          { from: 'f-spend', to: 'f-roas', rel: 'mẫu số' },
+          { from: 'f-roas', to: 'f-roi', rel: '− vận hành' },
+          { from: 'f-full-cac', to: 'f-roi', rel: 'tổng chi phí' }
+        ]
+      },
+
+      concepts: {
+        defaultSelected: 'c-cdp',
+        clusters: [
+          { id: 'all', label: 'Tất cả (26)' },
+          { id: 'chan', label: 'Kênh & Tìm kiếm', color: 'var(--bar-1)' },
+          { id: 'track', label: 'Tracking & Đo lường', color: 'var(--bar-2)' },
+          { id: 'sys', label: 'Hệ thống & Phễu', color: 'var(--bar-3)' },
+          { id: 'metric', label: 'Chỉ số KPI', color: 'var(--accent)' },
+          { id: 'ba', label: 'Systems BA & Bảo mật', color: 'var(--ok)' }
+        ],
+        nodes: [
+          /* Cluster 1: Channels (left-top) */
+          { id: 'c-ads', label: 'Paid Ads', full: 'Quảng cáo trả phí (Google · Meta · TikTok)', grp: 'chan', x: 94, y: 74,
+            formula: 'Đấu giá CPC / CPM · Hết ngân sách = Dừng hiển thị',
+            desc: 'Kênh tạo lưu lượng và Lead nhanh nhất bằng cách trả tiền tiếp cận đúng nhóm phụ huynh mục tiêu.',
+            tip: 'Liên kết cốt lõi: Ads gắn UTM → đẩy về Website → nhận tín hiệu chốt ngược lại qua CAPI.', target: 'term-ppc', resetDict: true },
+          { id: 'c-seo', label: 'SEO', full: 'Search Engine Optimization', grp: 'chan', x: 94, y: 150,
+            formula: 'Crawl → Index → Rank (Technical · On-page · Off-page) → Click',
+            desc: 'Tối ưu website để đứng Top tự nhiên trên Google mà không mất tiền cho từng lượt bấm.',
+            tip: 'Dân Dev rất mạnh Technical SEO: SSR/SSG, Core Web Vitals, Sitemap, Schema JSON-LD.', target: 'fig-seo-mechanics' },
+          { id: 'c-geo', label: 'GEO', full: 'Generative Engine Optimization', grp: 'chan', x: 94, y: 226,
+            formula: 'HTML sạch + JSON-LD + FAQ/Số liệu → AI trích dẫn',
+            desc: 'Tối ưu dữ liệu và nội dung có cấu trúc để AI (ChatGPT, Gemini, AI Overviews) trích dẫn thương hiệu trong câu trả lời.',
+            tip: 'Điểm chung với SEO: cùng dựa trên Technical Web sạch và thông tin nhất quán, tin cậy.', target: 'fig-seo-mechanics' },
+          { id: 'c-funnel', label: 'TOFU·MOFU·BOFU', full: 'Phễu 3 tầng Digital Marketing', grp: 'chan', x: 94, y: 314,
+            formula: 'Nhận biết (CPM/CTR) → Cân nhắc (CPL/MQL) → Chốt (CR/CAC)',
+            desc: 'Khung phân loại tâm lý khách hàng giúp chọn đúng kênh, đúng nội dung và đúng chỉ số đo ở từng giai đoạn.',
+            tip: 'Giáo dục có chu kỳ dài nên không thể chỉ chạy 1 bài BOFU mà bỏ qua TOFU/MOFU.', target: 'fig-tofu-mofu-bofu' },
+          { id: 'c-ab', label: 'A/B Testing', full: 'Thử nghiệm phân tách A/B', grp: 'chan', x: 94, y: 400,
+            formula: 'Chia traffic 50/50 · Đổi 1 biến duy nhất · Đo thống kê',
+            desc: 'So sánh 2 phiên bản trang đích hoặc mẫu quảng cáo trên dữ liệu thật để chọn bản tối ưu chuyển đổi.',
+            tip: 'Chỉ thay đổi 1 yếu tố mỗi lần test (tiêu đề, nút CTA hoặc độ dài form) để biết chính xác gì tạo ra khác biệt.', target: 'term-ab-test', resetDict: true },
+
+          /* Cluster 2: Tracking (middle-left) */
+          { id: 'c-utm', label: 'UTM (5 tham số)', full: 'Urchin Tracking Module (Chuẩn GA4)', grp: 'track', x: 274, y: 74,
+            formula: 'utm_source · medium · campaign · content · term (lowercase)',
+            desc: 'Tham số gắn trên URL để truy vết chính xác phụ huynh đến từ nền tảng, chiến dịch và mẫu bài nào.',
+            tip: 'Dev note: Lưu UTM vào sessionStorage → đổ vào hidden field của Form để không mất nguồn khi đổi trang.', target: 'fig-utm-anatomy' },
+          { id: 'c-gtm', label: 'GTM', full: 'Google Tag Manager', grp: 'track', x: 274, y: 158,
+            formula: 'dataLayer.push(event) → Trigger → Bắn Tag (GA4/Ads/Pixel)',
+            desc: 'Hệ thống quản lý tập trung các mã theo dõi trên web mà không cần sửa code deploy lại mỗi lần thêm tag.',
+            tip: 'Giống "Event Bus" trên Frontend cho đội Marketing.', target: 'term-gtm', resetDict: true },
+          { id: 'c-ga4', label: 'GA4', full: 'Google Analytics 4', grp: 'track', x: 274, y: 242,
+            formula: 'Event-based Analytics · Bounce Rate = 100% − Engagement Rate',
+            desc: 'Nền tảng phân tích hành vi người dùng trên website theo mô hình sự kiện và nguồn lưu lượng.',
+            tip: 'Phụ thuộc trực tiếp vào Consent Mode v2 để ghi nhận hợp lệ khi người dùng đồng ý cookie.', target: 'term-ga4', resetDict: true },
+          { id: 'c-pixel', label: 'Tracking Pixel', full: 'Client-side Tracking Pixel', grp: 'track', x: 274, y: 328,
+            formula: 'JS trên trình duyệt → Dễ bị Ad-block / Safari chặn 15–30%',
+            desc: 'Đoạn JavaScript chạy phía trình duyệt gửi sự kiện xem trang/gửi form về nền tảng quảng cáo.',
+            tip: 'Cần chạy song song với CAPI kèm chung event_id để không mất tín hiệu và không đếm trùng.', target: 'fig-pixel-capi' },
+          { id: 'c-capi', label: 'CAPI (Server)', full: 'Conversions API (Server-side Tracking)', grp: 'track', x: 274, y: 414,
+            formula: 'Server/CDP → Chuẩn hóa + SHA-256 + event_id → Ads API',
+            desc: 'Gửi sự kiện chuyển đổi (kể cả trạng thái đã nhập học từ CRM) trực tiếp từ server về Ads, vượt Ad-block và bảo vệ PII.',
+            tip: 'Khử trùng với Pixel bằng cặp event_name + event_id.', target: 'fig-pixel-capi' },
+          { id: 'c-consent', label: 'Consent Mode v2', full: 'Google Consent Mode v2 & CMP', grp: 'track', x: 274, y: 496,
+            formula: '4 cờ: ad_storage · analytics_storage · ad_user_data · ad_personalization',
+            desc: 'Cơ chế truyền trạng thái đồng ý cookie của người dùng tới thẻ Google để tuân thủ quyền riêng tư dữ liệu.',
+            tip: 'Gắn liền với yêu cầu xin Consent rõ ràng của Nghị định 13/2023/NĐ-CP.', target: 'term-consent-v2', resetDict: true },
+
+          /* Cluster 3: Systems & Funnel (center) */
+          { id: 'c-web', label: 'Website & LP', full: 'Website & Landing Page tuyển sinh', grp: 'sys', x: 458, y: 92,
+            formula: 'Owned Media · Form đăng ký + Event Tracking + Technical SEO',
+            desc: 'Điểm chạm trung tâm tiếp đón phụ huynh từ mọi kênh và chuyển hóa lưu lượng thành Lead qua Form.',
+            tip: 'Tốc độ tải (Core Web Vitals) và độ rõ ràng của Form quyết định trực tiếp LP CVR.', target: 'term-lp', resetDict: true },
+          { id: 'c-mapping', label: 'Data Mapping', full: 'Ánh xạ & Chuẩn hóa Dữ liệu', grp: 'sys', x: 458, y: 178,
+            formula: 'SĐT E.164 (+84) · Thời gian UTC+7 · Enum cơ sở chuẩn',
+            desc: 'Bảng quy định khớp chính xác từng trường dữ liệu giữa Web Form, Webhook, CDP và CRM để không lỗi schema.',
+            tip: 'Bước bắt buộc trước khi chạy SIT với đối tác kỹ thuật.', target: 'fig-data-integration' },
+          { id: 'c-cdp', label: 'CDP (360°)', full: 'Customer Data Platform', grp: 'sys', x: 458, y: 266,
+            formula: 'Đa nguồn (Ẩn danh + Định danh) → Gộp trùng → Hồ sơ 360°',
+            desc: 'Kho trung tâm hợp nhất mọi hành vi đa kênh của phụ huynh thành 1 hồ sơ duy nhất, lọc trùng và phân luồng cơ sở.',
+            tip: 'Khác CRM: CDP phục vụ hệ thống Marketing & Data tự động; CRM phục vụ con người gọi điện chốt.', target: 'cdp-vs-crm' },
+          { id: 'c-tiers', label: 'Lead·MQL·SQL', full: 'Phân tầng chất lượng Lead', grp: 'sys', x: 458, y: 356,
+            formula: 'Raw Lead → MQL (CDP lọc) → SQL (CRM xác nhận) → Nhập học',
+            desc: 'Ranh giới bàn giao minh bạch giữa Marketing (tạo MQL sạch) và Tuyển sinh (xác nhận SQL và chốt nhập học).',
+            tip: 'Tách rõ 3 tầng giúp hai phòng ban không đổ lỗi nhau khi doanh số giảm.', target: 'fig-lead-tiers' },
+          { id: 'c-crm', label: 'CRM Cơ sở', full: 'Customer Relationship Management', grp: 'sys', x: 458, y: 444,
+            formula: 'Pipeline xử lý: Mới → Tư vấn → Tham quan → Nhập học',
+            desc: 'Phần mềm làm việc hàng ngày của đội tuyển sinh từng cơ sở để quản lý cuộc gọi, lịch hẹn và kết quả chốt.',
+            tip: 'Phải phân quyền RBAC chặt theo từng cơ sở để không lộ SĐT phụ huynh chéo địa bàn.', target: 'cdp-vs-crm' },
+          { id: 'c-bi', label: 'Dashboard BI', full: 'Business Intelligence & Đối soát SSOT', grp: 'sys', x: 458, y: 516,
+            formula: 'Single Source of Truth · Đối soát Ads ↔ CDP ↔ CRM',
+            desc: 'Hệ thống báo cáo tổng hợp giúp lãnh đạo nhìn chuẩn số liệu theo cơ sở, chiến dịch và phát hiện lệch số sớm.',
+            tip: 'Luôn thống nhất 1 công thức duy nhất cho CPL, CR, CAC trước khi vẽ biểu đồ.', target: 'doi-soat-so-lieu' },
+
+          /* Cluster 4: Core KPIs (right-top) */
+          { id: 'c-ctr-cpc', label: 'CTR & CPC', full: 'Hiệu quả thu hút & Chi phí bấm', grp: 'metric', x: 668, y: 74,
+            formula: 'CTR = Click/Impr · CPC = Spend/Click',
+            desc: 'Cặp chỉ số kiểm tra sức khỏe quảng cáo ở đầu phễu trước khi khách vào Website.',
+            tip: 'Bấm sang chế độ "Bản đồ Công thức" để xem đầy đủ từng liên kết toán học.', target: 'term-ctr', resetDict: true },
+          { id: 'c-cpl', label: 'CPL', full: 'Cost Per Lead (Chi phí / 1 Lead)', grp: 'metric', x: 668, y: 150,
+            formula: 'CPL = Ad Spend / Tổng Lead',
+            desc: 'Chỉ số đo hiệu quả thu danh sách phụ huynh quan tâm của đội Digital Marketing.',
+            tip: 'Luôn đối chiếu CPL với tỉ lệ đối soát CRM để tránh chạy ra nhiều Lead rác.', target: 'term-cpl', resetDict: true },
+          { id: 'c-cac', label: 'CR & Paid CAC', full: 'Tỉ lệ chốt & Chi phí / 1 Học sinh', grp: 'metric', x: 668, y: 226,
+            formula: 'Paid CAC = Ad Spend / Nhập học (= CPL / [Đối soát × CR])',
+            desc: 'Chỉ số đích đo hiệu quả thực chất của cả chuỗi kết hợp Marketing + Hệ thống CDP + Đội Tuyển sinh.',
+            tip: 'Giảm tỉ lệ rớt Lead từ 18% xuống 4% sẽ kéo Paid CAC giảm mạnh ngay cả khi không đổi Ads.', target: 'fig-funnel-sim' },
+          { id: 'c-roas', label: 'ROAS & ROI', full: 'Hiệu quả doanh thu & sinh lời', grp: 'metric', x: 668, y: 302,
+            formula: 'ROAS = Doanh thu/Ads · ROI = Lợi nhuận ròng/Tổng chi phí',
+            desc: 'Thước đo tài chính giúp ban lãnh đạo quyết định tăng, giữ hay cắt ngân sách chiến dịch.',
+            tip: 'ROAS nhìn ở góc độ kênh quảng cáo; ROI nhìn ở góc độ lời/lỗ toàn doanh nghiệp.', target: 'term-roi-roas', resetDict: true },
+
+          /* Cluster 5: Systems BA & Security (right-bottom) */
+          { id: 'c-spec', label: 'Spec & AC', full: 'User Story, FR/NFR & Acceptance Criteria', grp: 'ba', x: 668, y: 378,
+            formula: 'User Story + Given–When–Then + SLA/NFR',
+            desc: 'Hợp đồng nghiệp vụ rõ ràng giúp biến lời nói mơ hồ của user thành yêu cầu đo đếm được cho Dev/AI/Đối tác.',
+            tip: 'Chốt Spec & AC trước khi mở Claude Code để tránh làm sai ý từ đầu.', target: 'ba-artifacts' },
+          { id: 'c-idemp', label: 'Idempotency·DLQ', full: 'Chống đúp & Hàng đợi lỗi Webhook', grp: 'ba', x: 668, y: 446,
+            formula: 'event_id duy nhất + Retry Exponential Backoff + DLQ Alert',
+            desc: 'Cơ chế kỹ thuật bảo vệ đường ống dữ liệu khỏi mất Lead khi API đối tác timeout hoặc bị gửi đúp 2 lần.',
+            tip: 'Ánh xạ thẳng kinh nghiệm chống double-charging cổng thanh toán của dân Dev!', target: 'fig-data-integration' },
+          { id: 'c-sit-uat', label: 'SIT & UAT', full: 'Kiểm thử Tích hợp & Nghiệm thu User', grp: 'ba', x: 668, y: 514,
+            formula: 'Dev Test → SIT (Kỹ thuật/Đối tác) → UAT (User) → Go-live',
+            desc: 'Hai chốt chặn chất lượng đảm bảo hệ thống nối thông kỹ thuật (SIT) và đúng nghiệp vụ người dùng (UAT).',
+            tip: 'SIT phải xanh 100% trước khi mời Team Digital vào chạy UAT.', target: 'fig-ops-lifecycle' },
+          { id: 'c-impact', label: 'Impact & CR', full: 'Impact Analysis · Change Request · RACI', grp: 'ba', x: 846, y: 412,
+            formula: 'Đánh giá tác động 4 lớp + Trade-off CR + Chốt quyền A (RACI)',
+            desc: 'Khung quản trị rủi ro khi chỉnh sửa/mở rộng hệ thống đang chạy hoặc khi nhiều cơ sở cùng gửi yêu cầu gấp.',
+            tip: 'Luôn kiểm tra tương thích ngược Schema & phương án Rollback trước khi sửa Form live.', target: 'uu-tien-raci' },
+          { id: 'c-sec', label: 'PII · RBAC · NĐ13', full: 'An ninh mạng & Bảo vệ Dữ liệu cá nhân', grp: 'ba', x: 846, y: 492,
+            formula: 'OWASP + RBAC cơ sở + AES-256/Masking + NĐ 13/2023 (Điều 20)',
+            desc: 'Lớp phòng thủ 4 tầng bảo vệ SĐT phụ huynh, thông tin học sinh và đảm bảo kỷ luật không dán PII vào AI.',
+            tip: 'Điểm cộng ưu tiên đặc biệt trong JD — luôn nhắc cùng Consent Mode v2 và HMAC Webhook.', target: 'fig-security' }
+        ],
+        edges: [
+          { from: 'c-ads', to: 'c-utm', rel: 'gắn mã' },
+          { from: 'c-ads', to: 'c-ctr-cpc', rel: 'đo đầu phễu' },
+          { from: 'c-seo', to: 'c-web', rel: 'traffic tự nhiên' },
+          { from: 'c-geo', to: 'c-web', rel: 'trích dẫn AI' },
+          { from: 'c-seo', to: 'c-geo', rel: 'chung Schema' },
+          { from: 'c-funnel', to: 'c-ads', rel: 'định hướng' },
+          { from: 'c-funnel', to: 'c-tiers', rel: 'ánh xạ phễu' },
+          { from: 'c-ab', to: 'c-web', rel: 'tối ưu LP' },
+          { from: 'c-utm', to: 'c-web', rel: 'truy vết nguồn' },
+          { from: 'c-web', to: 'c-gtm', rel: 'dataLayer' },
+          { from: 'c-gtm', to: 'c-ga4', rel: 'bắn event' },
+          { from: 'c-gtm', to: 'c-pixel', rel: 'bắn pixel' },
+          { from: 'c-consent', to: 'c-ga4', rel: 'cấp phép' },
+          { from: 'c-consent', to: 'c-pixel', rel: 'cấp phép' },
+          { from: 'c-web', to: 'c-mapping', rel: 'payload Form' },
+          { from: 'c-mapping', to: 'c-cdp', rel: 'schema chuẩn' },
+          { from: 'c-pixel', to: 'c-capi', rel: 'event_id dedup' },
+          { from: 'c-cdp', to: 'c-capi', rel: 'gửi server' },
+          { from: 'c-capi', to: 'c-ads', rel: 'tối ưu tệp' },
+          { from: 'c-cdp', to: 'c-tiers', rel: 'lọc MQL' },
+          { from: 'c-tiers', to: 'c-crm', rel: 'bàn giao Sale' },
+          { from: 'c-cdp', to: 'c-bi', rel: 'dữ liệu nguồn' },
+          { from: 'c-crm', to: 'c-bi', rel: 'kết quả chốt' },
+          { from: 'c-ga4', to: 'c-bi', rel: 'hành vi web' },
+          { from: 'c-bi', to: 'c-cpl', rel: 'báo cáo' },
+          { from: 'c-bi', to: 'c-cac', rel: 'đối soát' },
+          { from: 'c-ctr-cpc', to: 'c-cpl', rel: 'tác động' },
+          { from: 'c-cpl', to: 'c-cac', rel: '÷ CR' },
+          { from: 'c-cac', to: 'c-roas', rel: 'hiệu quả vốn' },
+          { from: 'c-spec', to: 'c-mapping', rel: 'chốt contract' },
+          { from: 'c-spec', to: 'c-sit-uat', rel: 'tiêu chí AC' },
+          { from: 'c-idemp', to: 'c-cdp', rel: 'chống rớt/đúp' },
+          { from: 'c-sit-uat', to: 'c-crm', rel: 'nghiệm thu' },
+          { from: 'c-impact', to: 'c-spec', rel: 'quản trị CR' },
+          { from: 'c-impact', to: 'c-mapping', rel: 'kiểm tra sửa' },
+          { from: 'c-sec', to: 'c-consent', rel: 'pháp lý NĐ13' },
+          { from: 'c-sec', to: 'c-crm', rel: 'RBAC cơ sở' },
+          { from: 'c-sec', to: 'c-capi', rel: 'băm SHA-256' }
+        ]
+      }
+    };
+
+    const GRP_META = {
+      input: { label: 'Biến đầu vào', color: 'var(--bar-1)' },
+      rate: { label: 'Tỉ lệ chuyển đổi', color: 'var(--bar-2)' },
+      cost: { label: 'Chỉ số chi phí', color: 'var(--accent)' },
+      quality: { label: 'Hiệu quả & Chất lượng', color: 'var(--bar-3)' },
+      chan: { label: 'Kênh & Tìm kiếm', color: 'var(--bar-1)' },
+      track: { label: 'Tracking & Đo lường', color: 'var(--bar-2)' },
+      sys: { label: 'Hệ thống & Phễu', color: 'var(--bar-3)' },
+      metric: { label: 'Chỉ số KPI', color: 'var(--accent)' },
+      ba: { label: 'Systems BA & Bảo mật', color: 'var(--ok)' }
+    };
+
+    let currentMode = 'formulas';
+    let currentCluster = 'all';
+    let selectedId = GRAPH_DATA.formulas.defaultSelected;
+    let hoveredId = null;
+    let searchTerm = '';
+    let nodes = [];
+    let edges = [];
+    let nodeMap = new Map();
+    let zoom = 1;
+    let panX = 0;
+    let panY = 0;
+
+    function createSvgEl(tag, attrs) {
+      const el = document.createElementNS(SVG_NS, tag);
+      if (attrs) {
+        Object.keys(attrs).forEach((k) => el.setAttribute(k, String(attrs[k])));
+      }
+      return el;
+    }
+
+    function applyTransform() {
+      viewportEl.setAttribute('transform', 'translate(' + panX.toFixed(1) + ' ' + panY.toFixed(1) + ') scale(' + zoom.toFixed(3) + ')');
+    }
+
+    function computePillSize(label) {
+      const upperCount = (label.match(/[A-ZÀ-Ỹ0-9]/g) || []).length;
+      const w = Math.max(88, Math.round(label.length * 7.8 + upperCount * 1.1 + 36));
+      return { w: w, h: 30 };
+    }
+
+    function computeEdgeGeom(a, b) {
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const dist = Math.hypot(dx, dy) || 1;
+      const ux = dx / dist;
+      const uy = dy / dist;
+
+      function borderOffset(n, dirX, dirY) {
+        const rx = n.w / 2 + 3;
+        const ry = n.h / 2 + 3;
+        const tx = Math.abs(dirX) > 0.001 ? rx / Math.abs(dirX) : 1e6;
+        const ty = Math.abs(dirY) > 0.001 ? ry / Math.abs(dirY) : 1e6;
+        return Math.min(tx, ty);
+      }
+
+      const offA = borderOffset(a, ux, uy);
+      const offB = borderOffset(b, -ux, -uy) + 4;
+      const x1 = a.x + ux * offA;
+      const y1 = a.y + uy * offA;
+      const x2 = b.x - ux * offB;
+      const y2 = b.y - uy * offB;
+
+      const mx = (x1 + x2) / 2;
+      const my = (y1 + y2) / 2;
+      const curve = dist > 460 ? 52 : Math.min(24, dist * 0.08);
+      const cx = mx - uy * curve;
+      const cy = my + ux * curve;
+
+      return {
+        d: 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Q ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1),
+        lx: (0.25 * x1 + 0.5 * cx + 0.25 * x2),
+        ly: (0.25 * y1 + 0.5 * cy + 0.25 * y2)
+      };
+    }
+
+    function renderClustersAndLegend() {
+      const cfg = GRAPH_DATA[currentMode];
+      clusterRow.innerHTML = '';
+      cfg.clusters.forEach((c) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'toggle-btn';
+        btn.textContent = c.label;
+        btn.setAttribute('aria-pressed', String(c.id === currentCluster));
+        btn.addEventListener('click', () => {
+          currentCluster = c.id;
+          clusterRow.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          updateHighlight();
+        });
+        clusterRow.appendChild(btn);
+      });
+
+      legendEl.innerHTML = '';
+      cfg.clusters.filter((c) => c.color).forEach((c) => {
+        const item = document.createElement('span');
+        item.className = 'og-legend-item';
+        const dot = document.createElement('span');
+        dot.className = 'og-legend-dot';
+        dot.style.background = c.color;
+        item.appendChild(dot);
+        item.appendChild(document.createTextNode(c.label));
+        legendEl.appendChild(item);
+      });
+      const dirHint = document.createElement('span');
+      dirHint.className = 'og-legend-item';
+      dirHint.textContent = '· Đường xanh = đầu vào · Đường cam = tác động ra';
+      legendEl.appendChild(dirHint);
+    }
+
+    function buildGraph(mode, resetPositions) {
+      currentMode = mode;
+      currentCluster = 'all';
+      const cfg = GRAPH_DATA[mode];
+      const viewW = mode === 'concepts' ? 950 : 820;
+      ogSvg.setAttribute('viewBox', '0 0 ' + viewW + ' 560');
+
+      nodes = cfg.nodes.map((n) => {
+        const sz = computePillSize(n.label);
+        return Object.assign({}, n, {
+          baseX: n.x,
+          baseY: n.y,
+          w: sz.w,
+          h: sz.h
+        });
+      });
+      nodeMap = new Map(nodes.map((n) => [n.id, n]));
+      edges = cfg.edges.map((e, idx) => Object.assign({}, e, { idx: idx }));
+
+      if (resetPositions || !nodeMap.has(selectedId)) {
+        selectedId = cfg.defaultSelected;
+      }
+      hoveredId = null;
+      zoom = 1;
+      panX = 0;
+      panY = 0;
+      applyTransform();
+
+      edgesLayer.innerHTML = '';
+      labelsLayer.innerHTML = '';
+      nodesLayer.innerHTML = '';
+      pulsesLayer.innerHTML = '';
+
+      edges.forEach((e) => {
+        const a = nodeMap.get(e.from);
+        const b = nodeMap.get(e.to);
+        if (!a || !b) return;
+        const g = computeEdgeGeom(a, b);
+        const path = createSvgEl('path', {
+          class: 'og-edge',
+          d: g.d,
+          'marker-end': 'url(#og-arrow)',
+          'data-from': e.from,
+          'data-to': e.to
+        });
+        edgesLayer.appendChild(path);
+        e.pathEl = path;
+
+        const lbl = createSvgEl('text', {
+          class: 'og-edge-label',
+          x: g.lx.toFixed(1),
+          y: g.ly.toFixed(1)
+        });
+        lbl.textContent = e.rel;
+        labelsLayer.appendChild(lbl);
+        e.labelEl = lbl;
+      });
+
+      nodes.forEach((n) => {
+        const g = createSvgEl('g', {
+          class: 'og-node',
+          'data-id': n.id,
+          'data-grp': n.grp,
+          transform: 'translate(' + n.x + ' ' + n.y + ')',
+          tabindex: '0',
+          role: 'button',
+          'aria-label': n.label + ' — ' + n.full
+        });
+        const halo = createSvgEl('rect', {
+          class: 'og-halo',
+          x: -(n.w / 2 + 4),
+          y: -(n.h / 2 + 4),
+          width: n.w + 8,
+          height: n.h + 8,
+          rx: (n.h + 8) / 2
+        });
+        const pill = createSvgEl('rect', {
+          class: 'og-pill',
+          x: -(n.w / 2),
+          y: -(n.h / 2),
+          width: n.w,
+          height: n.h,
+          rx: n.h / 2
+        });
+        const dot = createSvgEl('circle', {
+          class: 'og-dot',
+          cx: -(n.w / 2) + 12,
+          cy: 0,
+          r: 4.5
+        });
+        const txt = createSvgEl('text', {
+          class: 'og-lbl',
+          x: -(n.w / 2) + 22,
+          y: 0.5
+        });
+        txt.textContent = n.label;
+
+        g.appendChild(halo);
+        g.appendChild(pill);
+        g.appendChild(dot);
+        g.appendChild(txt);
+        nodesLayer.appendChild(g);
+        n.el = g;
+
+        g.addEventListener('pointerenter', () => {
+          hoveredId = n.id;
+          updateHighlight();
+        });
+        g.addEventListener('pointerleave', () => {
+          if (hoveredId === n.id) {
+            hoveredId = null;
+            updateHighlight();
+          }
+        });
+        g.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            selectNode(n.id);
+          }
+        });
+
+        g.addEventListener('pointerdown', (ev) => {
+          ev.stopPropagation();
+          const startClientX = ev.clientX;
+          const startClientY = ev.clientY;
+          const origX = n.x;
+          const origY = n.y;
+          let moved = false;
+          g.setPointerCapture(ev.pointerId);
+
+          function onMove(mv) {
+            const ctm = ogSvg.getScreenCTM();
+            const scaleX = ctm ? ctm.a * zoom : zoom;
+            const scaleY = ctm ? ctm.d * zoom : zoom;
+            const dx = (mv.clientX - startClientX) / (scaleX || 1);
+            const dy = (mv.clientY - startClientY) / (scaleY || 1);
+            if (Math.hypot(mv.clientX - startClientX, mv.clientY - startClientY) > 4) {
+              moved = true;
+            }
+            n.x = origX + dx;
+            n.y = origY + dy;
+            n.el.setAttribute('transform', 'translate(' + n.x.toFixed(1) + ' ' + n.y.toFixed(1) + ')');
+            updateConnectedEdges(n.id);
+          }
+
+          function onUp(up) {
+            g.removeEventListener('pointermove', onMove);
+            g.removeEventListener('pointerup', onUp);
+            g.removeEventListener('pointercancel', onUp);
+            try { g.releasePointerCapture(up.pointerId); } catch (err) {}
+            if (!moved) {
+              selectNode(n.id);
+            } else {
+              rebuildPulses();
+            }
+          }
+
+          g.addEventListener('pointermove', onMove);
+          g.addEventListener('pointerup', onUp);
+          g.addEventListener('pointercancel', onUp);
+        });
+      });
+
+      renderClustersAndLegend();
+      updateInspector(selectedId);
+      updateHighlight();
+    }
+
+    function updateConnectedEdges(nodeId) {
+      edges.forEach((e) => {
+        if (e.from !== nodeId && e.to !== nodeId) return;
+        const a = nodeMap.get(e.from);
+        const b = nodeMap.get(e.to);
+        if (!a || !b) return;
+        const g = computeEdgeGeom(a, b);
+        e.pathEl.setAttribute('d', g.d);
+        e.labelEl.setAttribute('x', g.lx.toFixed(1));
+        e.labelEl.setAttribute('y', g.ly.toFixed(1));
+      });
+    }
+
+    function rebuildPulses() {
+      pulsesLayer.innerHTML = '';
+      if (prefersReduced) return;
+      const focusId = hoveredId || selectedId;
+      if (!focusId) return;
+      edges.forEach((e, idx) => {
+        if (e.from !== focusId && e.to !== focusId) return;
+        const isIn = e.to === focusId;
+        const d = e.pathEl.getAttribute('d');
+        if (!d) return;
+        const c = createSvgEl('circle', {
+          class: 'og-pulse ' + (isIn ? 'is-in' : 'is-out'),
+          r: 3.6
+        });
+        const anim = createSvgEl('animateMotion', {
+          dur: (1.5 + (idx % 4) * 0.25) + 's',
+          repeatCount: 'indefinite',
+          path: d
+        });
+        c.appendChild(anim);
+        pulsesLayer.appendChild(c);
+      });
+    }
+
+    function selectNode(id) {
+      if (!nodeMap.has(id)) return;
+      selectedId = id;
+      updateInspector(id);
+      updateHighlight();
+    }
+
+    function updateInspector(id) {
+      const n = nodeMap.get(id);
+      if (!n) return;
+      const meta = GRP_META[n.grp] || { label: 'Khái niệm' };
+      insBadge.textContent = meta.label + ' · ' + (currentMode === 'formulas' ? 'Công thức' : 'Hệ sinh thái');
+      insTitle.textContent = n.label;
+      insSub.textContent = n.full;
+      insFormula.textContent = n.formula;
+      insDesc.textContent = n.desc;
+      insTip.textContent = n.tip;
+
+      const incoming = edges.filter((e) => e.to === id);
+      const outgoing = edges.filter((e) => e.from === id);
+
+      insInList.innerHTML = '';
+      if (incoming.length) {
+        insInBlock.style.display = '';
+        incoming.forEach((e) => {
+          const src = nodeMap.get(e.from);
+          if (!src) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'og-rel-chip is-in';
+          btn.textContent = src.label + ' (' + e.rel + ')';
+          btn.addEventListener('click', () => selectNode(src.id));
+          insInList.appendChild(btn);
+        });
+      } else {
+        insInBlock.style.display = 'none';
+      }
+
+      insOutList.innerHTML = '';
+      if (outgoing.length) {
+        insOutBlock.style.display = '';
+        outgoing.forEach((e) => {
+          const dst = nodeMap.get(e.to);
+          if (!dst) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'og-rel-chip is-out';
+          btn.textContent = e.rel + ' → ' + dst.label;
+          btn.addEventListener('click', () => selectNode(dst.id));
+          insOutList.appendChild(btn);
+        });
+      } else {
+        insOutBlock.style.display = 'none';
+      }
+
+      insJump.onclick = () => {
+        if (n.target) {
+          jumpToConcept({ target: n.target, resetDict: Boolean(n.resetDict) });
+        }
+      };
+    }
+
+    function updateHighlight() {
+      const focusId = hoveredId || selectedId;
+      const q = ogNorm(searchTerm);
+      const activeIds = new Set();
+
+      if (q) {
+        nodes.forEach((n) => {
+          const hay = ogNorm(n.label + ' ' + n.full + ' ' + n.formula + ' ' + n.desc);
+          if (hay.includes(q)) activeIds.add(n.id);
+        });
+      } else if (currentCluster !== 'all') {
+        nodes.forEach((n) => {
+          if (n.grp === currentCluster) activeIds.add(n.id);
+        });
+      }
+
+      const neighborIds = new Set();
+      if (focusId) {
+        neighborIds.add(focusId);
+        edges.forEach((e) => {
+          if (e.from === focusId) neighborIds.add(e.to);
+          if (e.to === focusId) neighborIds.add(e.from);
+        });
+      }
+
+      const hasFilter = q.length > 0 || currentCluster !== 'all';
+
+      nodes.forEach((n) => {
+        const isSel = n.id === selectedId;
+        const isFocusNeighbor = focusId && neighborIds.has(n.id);
+        const matchesFilter = !hasFilter || activeIds.has(n.id);
+
+        let dimmed = false;
+        if (hasFilter) {
+          dimmed = !matchesFilter && !(hoveredId && neighborIds.has(n.id));
+        } else if (focusId) {
+          dimmed = !isFocusNeighbor;
+        }
+
+        n.el.classList.toggle('is-selected', isSel);
+        n.el.classList.toggle('is-neighbor', !isSel && Boolean(isFocusNeighbor));
+        n.el.classList.toggle('is-dim', dimmed);
+      });
+
+      edges.forEach((e) => {
+        const isIn = focusId && e.to === focusId;
+        const isOut = focusId && e.from === focusId;
+        const filterTouch = hasFilter && (activeIds.has(e.from) || activeIds.has(e.to));
+
+        e.pathEl.classList.toggle('is-in', Boolean(isIn));
+        e.pathEl.classList.toggle('is-out', Boolean(isOut));
+        e.pathEl.classList.toggle('is-dim', !isIn && !isOut && !(hasFilter && filterTouch) && (Boolean(focusId) || hasFilter));
+
+        if (isIn) {
+          e.pathEl.setAttribute('marker-end', 'url(#og-arrow-in)');
+        } else if (isOut) {
+          e.pathEl.setAttribute('marker-end', 'url(#og-arrow-out)');
+        } else {
+          e.pathEl.setAttribute('marker-end', 'url(#og-arrow)');
+        }
+        e.labelEl.classList.toggle('is-visible', Boolean(isIn || isOut));
+      });
+
+      rebuildPulses();
+    }
+
+    /* Background pan */
+    ogSvg.addEventListener('pointerdown', (ev) => {
+      if (ev.target instanceof Element && ev.target.closest('.og-node')) return;
+      const startX = ev.clientX;
+      const startY = ev.clientY;
+      const origPanX = panX;
+      const origPanY = panY;
+      let moved = false;
+      ogSvg.classList.add('is-panning');
+      ogSvg.setPointerCapture(ev.pointerId);
+
+      function onMove(mv) {
+        const ctm = ogSvg.getScreenCTM();
+        const scaleX = ctm ? ctm.a : 1;
+        const scaleY = ctm ? ctm.d : 1;
+        if (Math.hypot(mv.clientX - startX, mv.clientY - startY) > 4) moved = true;
+        panX = origPanX + (mv.clientX - startX) / (scaleX || 1);
+        panY = origPanY + (mv.clientY - startY) / (scaleY || 1);
+        applyTransform();
+      }
+      function onUp(up) {
+        ogSvg.classList.remove('is-panning');
+        ogSvg.removeEventListener('pointermove', onMove);
+        ogSvg.removeEventListener('pointerup', onUp);
+        ogSvg.removeEventListener('pointercancel', onUp);
+        try { ogSvg.releasePointerCapture(up.pointerId); } catch (err) {}
+        if (!moved) {
+          selectedId = null;
+          hoveredId = null;
+          updateHighlight();
+        }
+      }
+      ogSvg.addEventListener('pointermove', onMove);
+      ogSvg.addEventListener('pointerup', onUp);
+      ogSvg.addEventListener('pointercancel', onUp);
+    });
+
+    /* Ctrl/Meta + wheel zoom (normal scroll scrolls page naturally) */
+    ogSvg.addEventListener('wheel', (ev) => {
+      if (!ev.ctrlKey && !ev.metaKey) return;
+      ev.preventDefault();
+      const delta = ev.deltaY > 0 ? -0.1 : 0.1;
+      zoom = Math.max(0.65, Math.min(1.65, zoom + delta));
+      applyTransform();
+    }, { passive: false });
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const m = btn.getAttribute('data-og-mode');
+        if (!m || m === currentMode) return;
+        modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        searchTerm = '';
+        if (searchInput) searchInput.value = '';
+        buildGraph(m, true);
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        searchTerm = searchInput.value;
+        const q = ogNorm(searchTerm);
+        if (q) {
+          const match = nodes.find((n) => ogNorm(n.label + ' ' + n.full + ' ' + n.formula).includes(q));
+          if (match) {
+            selectedId = match.id;
+            updateInspector(match.id);
+          }
+        }
+        updateHighlight();
+      });
+    }
+
+    const btnZoomIn = document.getElementById('og-zoom-in');
+    const btnZoomOut = document.getElementById('og-zoom-out');
+    const btnCenter = document.getElementById('og-center');
+    const btnReset = document.getElementById('og-reset');
+    if (btnZoomIn) btnZoomIn.addEventListener('click', () => { zoom = Math.min(1.65, zoom + 0.15); applyTransform(); });
+    if (btnZoomOut) btnZoomOut.addEventListener('click', () => { zoom = Math.max(0.65, zoom - 0.15); applyTransform(); });
+    if (btnCenter) btnCenter.addEventListener('click', () => { zoom = 1; panX = 0; panY = 0; applyTransform(); });
+    if (btnReset) btnReset.addEventListener('click', () => {
+      searchTerm = '';
+      if (searchInput) searchInput.value = '';
+      buildGraph(currentMode, true);
+    });
+
+    buildGraph('formulas', true);
   }
 })();
 </script>
