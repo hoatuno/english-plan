@@ -31,6 +31,9 @@
     cardsView: document.getElementById('cards-view'),
     quizView: document.getElementById('quiz-view'),
 
+    btnToggleTheory: document.getElementById('btn-toggle-theory'),
+    theoryBody: document.getElementById('theory-body'),
+
     searchInput: document.getElementById('search-input'),
     btnClearSearch: document.getElementById('btn-clear-search'),
     genderPills: document.querySelectorAll('.gender-pill'),
@@ -783,6 +786,15 @@
 
   // Event Listeners
   function bindEvents() {
+    if (els.btnToggleTheory && els.theoryBody) {
+      els.btnToggleTheory.addEventListener('click', () => {
+        const isHidden = els.theoryBody.hidden;
+        els.theoryBody.hidden = !isHidden;
+        els.btnToggleTheory.setAttribute('aria-expanded', String(isHidden));
+        els.btnToggleTheory.textContent = isHidden ? 'Thu gọn' : 'Xem mẹo';
+      });
+    }
+
     els.btnModeCards.addEventListener('click', () => setMode('cards'));
     els.btnModeQuiz.addEventListener('click', () => setMode('quiz'));
 
