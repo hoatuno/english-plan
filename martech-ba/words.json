@@ -7,7 +7,8 @@
     "ipa": "/deːɐ̯ mɛnʃ/",
     "english": "human / person",
     "vietnamese": "con người",
-    "iconKey": "mensch"
+    "iconKey": "mensch",
+    "audio": "audio/mensch.mp3"
   },
   {
     "id": "mann",
@@ -17,7 +18,8 @@
     "ipa": "/deːɐ̯ man/",
     "english": "man / husband",
     "vietnamese": "người đàn ông / chồng",
-    "iconKey": "mann"
+    "iconKey": "mann",
+    "audio": "audio/mann.mp3"
   },
   {
     "id": "frau",
@@ -27,7 +29,8 @@
     "ipa": "/diː fʁaʊ̯/",
     "english": "woman / wife",
     "vietnamese": "người phụ nữ / vợ",
-    "iconKey": "frau"
+    "iconKey": "frau",
+    "audio": "audio/frau.mp3"
   },
   {
     "id": "kind",
@@ -37,7 +40,8 @@
     "ipa": "/das kɪnt/",
     "english": "child",
     "vietnamese": "đứa trẻ",
-    "iconKey": "kind"
+    "iconKey": "kind",
+    "audio": "audio/kind.mp3"
   },
   {
     "id": "freund",
@@ -47,7 +51,8 @@
     "ipa": "/deːɐ̯ fʁɔʏ̯nt/",
     "english": "friend (male) / boyfriend",
     "vietnamese": "bạn (nam) / bạn trai",
-    "iconKey": "freund"
+    "iconKey": "freund",
+    "audio": "audio/freund.mp3"
   },
   {
     "id": "familie",
@@ -57,7 +62,8 @@
     "ipa": "/diː faˈmiːli̯ə/",
     "english": "family",
     "vietnamese": "gia đình",
-    "iconKey": "familie"
+    "iconKey": "familie",
+    "audio": "audio/familie.mp3"
   },
   {
     "id": "name",
@@ -67,7 +73,8 @@
     "ipa": "/deːɐ̯ ˈnaːmə/",
     "english": "name",
     "vietnamese": "tên",
-    "iconKey": "name"
+    "iconKey": "name",
+    "audio": "audio/name.mp3"
   },
   {
     "id": "wasser",
@@ -77,7 +84,8 @@
     "ipa": "/das ˈvasɐ/",
     "english": "water",
     "vietnamese": "nước",
-    "iconKey": "wasser"
+    "iconKey": "wasser",
+    "audio": "audio/wasser.mp3"
   },
   {
     "id": "kaffee",
@@ -87,7 +95,8 @@
     "ipa": "/deːɐ̯ ˈkafe/",
     "english": "coffee",
     "vietnamese": "cà phê",
-    "iconKey": "kaffee"
+    "iconKey": "kaffee",
+    "audio": "audio/kaffee.mp3"
   },
   {
     "id": "tee",
@@ -97,7 +106,8 @@
     "ipa": "/deːɐ̯ teː/",
     "english": "tea",
     "vietnamese": "trà",
-    "iconKey": "tee"
+    "iconKey": "tee",
+    "audio": "audio/tee.mp3"
   },
   {
     "id": "milch",
@@ -107,7 +117,8 @@
     "ipa": "/diː mɪlç/",
     "english": "milk",
     "vietnamese": "sữa",
-    "iconKey": "milch"
+    "iconKey": "milch",
+    "audio": "audio/milch.mp3"
   },
   {
     "id": "brot",
@@ -117,7 +128,8 @@
     "ipa": "/das bʁoːt/",
     "english": "bread",
     "vietnamese": "bánh mì",
-    "iconKey": "brot"
+    "iconKey": "brot",
+    "audio": "audio/brot.mp3"
   },
   {
     "id": "ei",
@@ -127,7 +139,8 @@
     "ipa": "/das aɪ̯/",
     "english": "egg",
     "vietnamese": "quả trứng",
-    "iconKey": "ei"
+    "iconKey": "ei",
+    "audio": "audio/ei.mp3"
   },
   {
     "id": "fleisch",
@@ -137,7 +150,8 @@
     "ipa": "/das flaɪ̯ʃ/",
     "english": "meat",
     "vietnamese": "thịt",
-    "iconKey": "fleisch"
+    "iconKey": "fleisch",
+    "audio": "audio/fleisch.mp3"
   },
   {
     "id": "apfel",
@@ -147,7 +161,8 @@
     "ipa": "/deːɐ̯ ˈapfl̩/",
     "english": "apple",
     "vietnamese": "quả táo",
-    "iconKey": "apfel"
+    "iconKey": "apfel",
+    "audio": "audio/apfel.mp3"
   },
   {
     "id": "kartoffel",
@@ -157,7 +172,8 @@
     "ipa": "/diː kaʁˈtɔfl̩/",
     "english": "potato",
     "vietnamese": "củ khoai tây",
-    "iconKey": "kartoffel"
+    "iconKey": "kartoffel",
+    "audio": "audio/kartoffel.mp3"
   },
   {
     "id": "essen",
@@ -167,7 +183,8 @@
     "ipa": "/das ˈɛsn̩/",
     "english": "food / meal",
     "vietnamese": "đồ ăn / bữa ăn",
-    "iconKey": "essen"
+    "iconKey": "essen",
+    "audio": "audio/essen.mp3"
   },
   {
     "id": "zucker",
@@ -177,7 +194,8 @@
     "ipa": "/deːɐ̯ ˈtsʊkɐ/",
     "english": "sugar",
     "vietnamese": "đường",
-    "iconKey": "zucker"
+    "iconKey": "zucker",
+    "audio": "audio/zucker.mp3"
   },
   {
     "id": "salz",
@@ -187,7 +205,8 @@
     "ipa": "/das zalts/",
     "english": "salt",
     "vietnamese": "muối",
-    "iconKey": "salz"
+    "iconKey": "salz",
+    "audio": "audio/salz.mp3"
   },
   {
     "id": "haus",
@@ -197,7 +216,8 @@
     "ipa": "/das haʊ̯s/",
     "english": "house",
     "vietnamese": "ngôi nhà",
-    "iconKey": "haus"
+    "iconKey": "haus",
+    "audio": "audio/haus.mp3"
   },
   {
     "id": "wohnung",
@@ -207,7 +227,8 @@
     "ipa": "/diː ˈvoːnʊŋ/",
     "english": "apartment",
     "vietnamese": "căn hộ",
-    "iconKey": "wohnung"
+    "iconKey": "wohnung",
+    "audio": "audio/wohnung.mp3"
   },
   {
     "id": "zimmer",
@@ -217,7 +238,8 @@
     "ipa": "/das ˈtsɪmɐ/",
     "english": "room",
     "vietnamese": "căn phòng",
-    "iconKey": "zimmer"
+    "iconKey": "zimmer",
+    "audio": "audio/zimmer.mp3"
   },
   {
     "id": "tuer",
@@ -227,7 +249,8 @@
     "ipa": "/diː tyːɐ̯/",
     "english": "door",
     "vietnamese": "cánh cửa",
-    "iconKey": "tuer"
+    "iconKey": "tuer",
+    "audio": "audio/tuer.mp3"
   },
   {
     "id": "fenster",
@@ -237,7 +260,8 @@
     "ipa": "/das ˈfɛnstɐ/",
     "english": "window",
     "vietnamese": "cửa sổ",
-    "iconKey": "fenster"
+    "iconKey": "fenster",
+    "audio": "audio/fenster.mp3"
   },
   {
     "id": "tisch",
@@ -247,7 +271,8 @@
     "ipa": "/deːɐ̯ tɪʃ/",
     "english": "table",
     "vietnamese": "cái bàn",
-    "iconKey": "tisch"
+    "iconKey": "tisch",
+    "audio": "audio/tisch.mp3"
   },
   {
     "id": "stuhl",
@@ -257,7 +282,8 @@
     "ipa": "/deːɐ̯ ʃtuːl/",
     "english": "chair",
     "vietnamese": "cái ghế",
-    "iconKey": "stuhl"
+    "iconKey": "stuhl",
+    "audio": "audio/stuhl.mp3"
   },
   {
     "id": "bett",
@@ -267,7 +293,8 @@
     "ipa": "/das bɛt/",
     "english": "bed",
     "vietnamese": "cái giường",
-    "iconKey": "bett"
+    "iconKey": "bett",
+    "audio": "audio/bett.mp3"
   },
   {
     "id": "schluessel",
@@ -277,7 +304,8 @@
     "ipa": "/deːɐ̯ ˈʃlʏsl̩/",
     "english": "key",
     "vietnamese": "chìa khóa",
-    "iconKey": "schluessel"
+    "iconKey": "schluessel",
+    "audio": "audio/schluessel.mp3"
   },
   {
     "id": "handy",
@@ -287,7 +315,8 @@
     "ipa": "/das ˈhɛndi/",
     "english": "mobile phone",
     "vietnamese": "điện thoại di động",
-    "iconKey": "handy"
+    "iconKey": "handy",
+    "audio": "audio/handy.mp3"
   },
   {
     "id": "tasche",
@@ -297,7 +326,8 @@
     "ipa": "/diː ˈtaʃə/",
     "english": "bag / pocket",
     "vietnamese": "túi xách / túi áo quần",
-    "iconKey": "tasche"
+    "iconKey": "tasche",
+    "audio": "audio/tasche.mp3"
   },
   {
     "id": "buch",
@@ -307,7 +337,8 @@
     "ipa": "/das buːx/",
     "english": "book",
     "vietnamese": "quyển sách",
-    "iconKey": "buch"
+    "iconKey": "buch",
+    "audio": "audio/buch.mp3"
   },
   {
     "id": "geld",
@@ -317,7 +348,8 @@
     "ipa": "/das ɡɛlt/",
     "english": "money",
     "vietnamese": "tiền",
-    "iconKey": "geld"
+    "iconKey": "geld",
+    "audio": "audio/geld.mp3"
   },
   {
     "id": "zeit",
@@ -327,7 +359,8 @@
     "ipa": "/diː tsaɪ̯t/",
     "english": "time",
     "vietnamese": "thời gian",
-    "iconKey": "zeit"
+    "iconKey": "zeit",
+    "audio": "audio/zeit.mp3"
   },
   {
     "id": "tag",
@@ -337,7 +370,8 @@
     "ipa": "/deːɐ̯ taːk/",
     "english": "day",
     "vietnamese": "ngày",
-    "iconKey": "tag"
+    "iconKey": "tag",
+    "audio": "audio/tag.mp3"
   },
   {
     "id": "nacht",
@@ -347,7 +381,8 @@
     "ipa": "/diː naxt/",
     "english": "night",
     "vietnamese": "ban đêm",
-    "iconKey": "nacht"
+    "iconKey": "nacht",
+    "audio": "audio/nacht.mp3"
   },
   {
     "id": "woche",
@@ -357,7 +392,8 @@
     "ipa": "/diː ˈvɔxə/",
     "english": "week",
     "vietnamese": "tuần",
-    "iconKey": "woche"
+    "iconKey": "woche",
+    "audio": "audio/woche.mp3"
   },
   {
     "id": "monat",
@@ -367,7 +403,8 @@
     "ipa": "/deːɐ̯ ˈmoːnat/",
     "english": "month",
     "vietnamese": "tháng",
-    "iconKey": "monat"
+    "iconKey": "monat",
+    "audio": "audio/monat.mp3"
   },
   {
     "id": "jahr",
@@ -377,7 +414,8 @@
     "ipa": "/das jaːɐ̯/",
     "english": "year",
     "vietnamese": "năm",
-    "iconKey": "jahr"
+    "iconKey": "jahr",
+    "audio": "audio/jahr.mp3"
   },
   {
     "id": "uhr",
@@ -387,7 +425,8 @@
     "ipa": "/diː uːɐ̯/",
     "english": "clock / watch / o'clock",
     "vietnamese": "đồng hồ / giờ",
-    "iconKey": "uhr"
+    "iconKey": "uhr",
+    "audio": "audio/uhr.mp3"
   },
   {
     "id": "wetter",
@@ -397,7 +436,8 @@
     "ipa": "/das ˈvɛtɐ/",
     "english": "weather",
     "vietnamese": "thời tiết",
-    "iconKey": "wetter"
+    "iconKey": "wetter",
+    "audio": "audio/wetter.mp3"
   },
   {
     "id": "strasse",
@@ -407,7 +447,8 @@
     "ipa": "/diː ˈʃtʁaːsə/",
     "english": "street",
     "vietnamese": "con đường",
-    "iconKey": "strasse"
+    "iconKey": "strasse",
+    "audio": "audio/strasse.mp3"
   },
   {
     "id": "stadt",
@@ -417,7 +458,8 @@
     "ipa": "/diː ʃtat/",
     "english": "city",
     "vietnamese": "thành phố",
-    "iconKey": "stadt"
+    "iconKey": "stadt",
+    "audio": "audio/stadt.mp3"
   },
   {
     "id": "auto",
@@ -427,7 +469,8 @@
     "ipa": "/das ˈaʊ̯to/",
     "english": "car",
     "vietnamese": "ô tô",
-    "iconKey": "auto"
+    "iconKey": "auto",
+    "audio": "audio/auto.mp3"
   },
   {
     "id": "zug",
@@ -437,7 +480,8 @@
     "ipa": "/deːɐ̯ tsuːk/",
     "english": "train",
     "vietnamese": "tàu hỏa",
-    "iconKey": "zug"
+    "iconKey": "zug",
+    "audio": "audio/zug.mp3"
   },
   {
     "id": "bus",
@@ -447,7 +491,8 @@
     "ipa": "/deːɐ̯ bʊs/",
     "english": "bus",
     "vietnamese": "xe buýt",
-    "iconKey": "bus"
+    "iconKey": "bus",
+    "audio": "audio/bus.mp3"
   },
   {
     "id": "arbeit",
@@ -457,7 +502,8 @@
     "ipa": "/diː ˈaʁbaɪ̯t/",
     "english": "work / job",
     "vietnamese": "công việc",
-    "iconKey": "arbeit"
+    "iconKey": "arbeit",
+    "audio": "audio/arbeit.mp3"
   },
   {
     "id": "schule",
@@ -467,7 +513,8 @@
     "ipa": "/diː ˈʃuːlə/",
     "english": "school",
     "vietnamese": "trường học",
-    "iconKey": "schule"
+    "iconKey": "schule",
+    "audio": "audio/schule.mp3"
   },
   {
     "id": "problem",
@@ -477,7 +524,8 @@
     "ipa": "/das pʁoˈbleːm/",
     "english": "problem",
     "vietnamese": "vấn đề",
-    "iconKey": "problem"
+    "iconKey": "problem",
+    "audio": "audio/problem.mp3"
   },
   {
     "id": "frage",
@@ -487,7 +535,8 @@
     "ipa": "/diː ˈfʁaːɡə/",
     "english": "question",
     "vietnamese": "câu hỏi",
-    "iconKey": "frage"
+    "iconKey": "frage",
+    "audio": "audio/frage.mp3"
   },
   {
     "id": "antwort",
@@ -497,6 +546,7 @@
     "ipa": "/diː ˈantvɔʁt/",
     "english": "answer",
     "vietnamese": "câu trả lời",
-    "iconKey": "antwort"
+    "iconKey": "antwort",
+    "audio": "audio/antwort.mp3"
   }
 ]

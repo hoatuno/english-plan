@@ -161,6 +161,7 @@
     const ipa = String(raw.ipa || '').trim();
     const iconKey = String(raw.iconKey || english || noun).trim().toLowerCase().replace(/\s+/g, '-');
     const id = raw.id || `word-${idx}-${noun.toLowerCase()}`;
+    const audio = raw.audio ? String(raw.audio).trim() : '';
 
     return {
       id,
@@ -171,6 +172,7 @@
       english,
       vietnamese,
       iconKey,
+      audio,
     };
   }
 
@@ -203,32 +205,125 @@
     }, 2800);
   }
 
-  // Speech Synthesis (de-DE)
-  function speakGerman(text, buttonEl) {
-    if (!('speechSynthesis' in window)) {
-      showToast('Trình duyệt không hỗ trợ phát âm tự động.');
+  // Audio Playback (Bundled German MP3s -> local de-DE SpeechSynthesis -> Google TTS fallback)
+  let activeAudio = null;
+  let activeSpeakingEl = null;
+
+  function stopCurrentSpeech() {
+    if (activeAudio) {
+      try {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+      } catch (_) {
+        // ignore
+      }
+      activeAudio = null;
+    }
+    if ('speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch (_) {
+        // ignore
+      }
+    }
+    if (activeSpeakingEl) {
+      activeSpeakingEl.classList.remove('is-speaking');
+      activeSpeakingEl = null;
+    }
+  }
+
+  function playAudioSrc(src, el, onFallback) {
+    const audio = new Audio(src);
+    activeAudio = audio;
+    const clear = () => {
+      if (activeAudio === audio) activeAudio = null;
+      if (el) el.classList.remove('is-speaking');
+      if (activeSpeakingEl === el) activeSpeakingEl = null;
+    };
+    audio.addEventListener('ended', clear, { once: true });
+    audio.addEventListener(
+      'error',
+      () => {
+        clear();
+        if (typeof onFallback === 'function') onFallback();
+      },
+      { once: true }
+    );
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch((err) => {
+        console.warn('Audio play failed:', err);
+        clear();
+        if (typeof onFallback === 'function') onFallback();
+      });
+    }
+  }
+
+  function speakWithGermanVoiceOrTts(text, el) {
+    if ('speechSynthesis' in window) {
+      try {
+        const voices = window.speechSynthesis.getVoices();
+        const deVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('de'));
+        if (deVoice) {
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = 'de-DE';
+          utterance.voice = deVoice;
+          utterance.rate = 0.92;
+          const clear = () => {
+            if (el) el.classList.remove('is-speaking');
+            if (activeSpeakingEl === el) activeSpeakingEl = null;
+          };
+          utterance.onend = clear;
+          utterance.onerror = clear;
+          window.speechSynthesis.speak(utterance);
+          return;
+        }
+      } catch (err) {
+        console.warn('SpeechSynthesis error:', err);
+      }
+    }
+
+    const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=de&q=${encodeURIComponent(
+      text
+    )}`;
+    playAudioSrc(ttsUrl, el, () => {
+      showToast('Không thể phát âm tiếng Đức khi ngoại tuyến.');
+    });
+  }
+
+  function speakGerman(wordOrText, buttonEl) {
+    stopCurrentSpeech();
+
+    let wordObj = null;
+    let text = '';
+    if (wordOrText && typeof wordOrText === 'object') {
+      wordObj = wordOrText;
+      text = wordObj.german || wordObj.noun || '';
+    } else {
+      text = String(wordOrText || '').trim();
+      wordObj = state.allWords.find((w) => w.german === text || w.id === text) || null;
+    }
+
+    if (!text) return;
+
+    if (buttonEl) {
+      buttonEl.classList.add('is-speaking');
+      activeSpeakingEl = buttonEl;
+    }
+
+    const bundledSrc = wordObj && wordObj.audio ? wordObj.audio : null;
+    if (bundledSrc) {
+      playAudioSrc(bundledSrc, buttonEl, () => {
+        if (buttonEl) {
+          buttonEl.classList.add('is-speaking');
+          activeSpeakingEl = buttonEl;
+        }
+        speakWithGermanVoiceOrTts(text, buttonEl);
+      });
       return;
     }
-    try {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'de-DE';
-      utterance.rate = 0.92;
 
-      const voices = window.speechSynthesis.getVoices();
-      const deVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('de'));
-      if (deVoice) utterance.voice = deVoice;
-
-      if (buttonEl) {
-        buttonEl.classList.add('is-speaking');
-        utterance.onend = () => buttonEl.classList.remove('is-speaking');
-        utterance.onerror = () => buttonEl.classList.remove('is-speaking');
-      }
-
-      window.speechSynthesis.speak(utterance);
-    } catch (err) {
-      console.warn('Speech error:', err);
-    }
+    speakWithGermanVoiceOrTts(text, buttonEl);
   }
 
   // Storage
@@ -344,6 +439,7 @@
     return `
       <article
         class="word-card word-card--${articleSafe}"
+        data-word-id="${escapeHtml(word.id)}"
         data-speak="${escapeHtml(word.german)}"
         tabindex="0"
         role="button"
@@ -352,6 +448,7 @@
         <button
           type="button"
           class="speak-btn"
+          data-word-id="${escapeHtml(word.id)}"
           data-speak="${escapeHtml(word.german)}"
           aria-label="Nghe phát âm ${escapeHtml(word.german)}"
           title="Nghe phát âm"
@@ -752,14 +849,17 @@
       const speakBtn = e.target.closest('.speak-btn');
       if (speakBtn) {
         const card = speakBtn.closest('.word-card');
-        const text = speakBtn.dataset.speak;
-        if (text) speakGerman(text, card || speakBtn);
+        const wordId = speakBtn.dataset.wordId;
+        const wordObj = state.allWords.find((w) => w.id === wordId) || speakBtn.dataset.speak;
+        if (wordObj) speakGerman(wordObj, card || speakBtn);
         return;
       }
 
       const card = e.target.closest('.word-card');
-      if (card && card.dataset.speak) {
-        speakGerman(card.dataset.speak, card);
+      if (card) {
+        const wordId = card.dataset.wordId;
+        const wordObj = state.allWords.find((w) => w.id === wordId) || card.dataset.speak;
+        if (wordObj) speakGerman(wordObj, card);
       }
     });
 
@@ -768,9 +868,9 @@
       const card = e.target.closest('.word-card');
       if (!card || e.target.closest('.speak-btn')) return;
       e.preventDefault();
-      if (card.dataset.speak) {
-        speakGerman(card.dataset.speak, card);
-      }
+      const wordId = card.dataset.wordId;
+      const wordObj = state.allWords.find((w) => w.id === wordId) || card.dataset.speak;
+      if (wordObj) speakGerman(wordObj, card);
     });
 
     // Quiz events
@@ -794,8 +894,8 @@
     els.btnQuizSpeak.addEventListener('click', () => {
       const word = state.quiz.currentWord;
       if (!word) return;
-      const text = state.quiz.answered ? word.german : word.noun;
-      speakGerman(text, els.btnQuizSpeak);
+      const target = state.quiz.answered ? word : { german: word.noun, audio: '' };
+      speakGerman(target, els.btnQuizSpeak);
     });
 
     // Modal & Import/Export
