@@ -328,6 +328,45 @@
     els.azBar.innerHTML = allBtn + letterBtns;
   }
 
+  const GENDER_META = {
+    der: { label: 'der', sub: 'Giống Đực' },
+    die: { label: 'die', sub: 'Giống Cái' },
+    das: { label: 'das', sub: 'Giống Trung' },
+  };
+
+  function renderWordCard(word) {
+    const svg = resolveGetWordSvg(word.iconKey, word.english, word.vietnamese);
+    const articleSafe = escapeHtml(word.article);
+    const nounSafe = escapeHtml(word.noun);
+    const ipaSafe = escapeHtml(word.ipa || '—');
+    const meaningSafe = `${escapeHtml(word.vietnamese)} • ${escapeHtml(word.english)}`;
+
+    return `
+      <article class="word-card word-card--${articleSafe}">
+        <button
+          type="button"
+          class="speak-btn"
+          data-speak="${escapeHtml(word.german)}"
+          aria-label="Nghe phát âm ${escapeHtml(word.german)}"
+          title="Nghe phát âm"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+        <div class="icon-badge icon-badge--${articleSafe}" aria-hidden="true">
+          ${svg}
+        </div>
+        <div class="word-german">
+          <span class="word-article--${articleSafe}">${articleSafe}</span> ${nounSafe}
+        </div>
+        <div class="word-ipa">${ipaSafe}</div>
+        <div class="word-meaning">${meaningSafe}</div>
+      </article>
+    `;
+  }
+
   function renderCards() {
     updateGenderCounts();
     renderAzBar();
@@ -346,42 +385,46 @@
     }
 
     els.emptyState.hidden = true;
-    const html = filtered
-      .map((word) => {
-        const svg = resolveGetWordSvg(word.iconKey, word.english, word.vietnamese);
-        const articleSafe = escapeHtml(word.article);
-        const nounSafe = escapeHtml(word.noun);
-        const ipaSafe = escapeHtml(word.ipa || '—');
-        const meaningSafe = `${escapeHtml(word.vietnamese)} • ${escapeHtml(word.english)}`;
 
-        return `
-          <article class="word-card word-card--${articleSafe}">
-            <button
-              type="button"
-              class="speak-btn"
-              data-speak="${escapeHtml(word.german)}"
-              aria-label="Nghe phát âm ${escapeHtml(word.german)}"
-              title="Nghe phát âm"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-              </svg>
-            </button>
-            <div class="icon-badge icon-badge--${articleSafe}" aria-hidden="true">
-              ${svg}
-            </div>
-            <div class="word-german">
-              <span class="word-article--${articleSafe}">${articleSafe}</span> ${nounSafe}
-            </div>
-            <div class="word-ipa">${ipaSafe}</div>
-            <div class="word-meaning">${meaningSafe}</div>
-          </article>
-        `;
-      })
-      .join('');
+    if (state.genderFilter === 'all') {
+      els.wordGrid.className = 'gender-columns';
+      const groups = { der: [], die: [], das: [] };
+      for (const word of filtered) {
+        if (groups[word.article]) groups[word.article].push(word);
+      }
 
-    els.wordGrid.innerHTML = html;
+      els.wordGrid.innerHTML = ['der', 'die', 'das']
+        .map((gender) => {
+          const meta = GENDER_META[gender];
+          const items = groups[gender];
+          const cardsHtml =
+            items.length > 0
+              ? items.map(renderWordCard).join('')
+              : '<div class="column-empty">Không có từ</div>';
+
+          return `
+            <div class="gender-column gender-column--${gender}">
+              <button
+                type="button"
+                class="column-header column-header--${gender}"
+                data-column-gender="${gender}"
+                aria-label="Lọc chỉ xem giống ${meta.label} (${meta.sub})"
+              >
+                <span class="column-header-top">
+                  <span>${meta.label}</span>
+                  <span class="column-header-count">${items.length}</span>
+                </span>
+                <span class="column-header-sub">${meta.sub}</span>
+              </button>
+              ${cardsHtml}
+            </div>
+          `;
+        })
+        .join('');
+    } else {
+      els.wordGrid.className = 'word-grid';
+      els.wordGrid.innerHTML = filtered.map(renderWordCard).join('');
+    }
   }
 
   // Quiz Logic
@@ -685,8 +728,21 @@
     els.btnResetFilters.addEventListener('click', resetAllFilters);
     els.btnEmptyReset.addEventListener('click', resetAllFilters);
 
-    // Card speak button (event delegation)
+    // Card speak button & column header click (event delegation)
     els.wordGrid.addEventListener('click', (e) => {
+      const colBtn = e.target.closest('.column-header');
+      if (colBtn) {
+        const targetGender = colBtn.dataset.columnGender;
+        if (targetGender) {
+          state.genderFilter = state.genderFilter === targetGender ? 'all' : targetGender;
+          els.genderPills.forEach((p) =>
+            p.classList.toggle('is-active', p.dataset.gender === state.genderFilter)
+          );
+          renderCards();
+        }
+        return;
+      }
+
       const speakBtn = e.target.closest('.speak-btn');
       if (!speakBtn) return;
       const text = speakBtn.dataset.speak;
