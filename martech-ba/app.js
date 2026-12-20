@@ -342,7 +342,13 @@
     const meaningSafe = `${escapeHtml(word.vietnamese)} • ${escapeHtml(word.english)}`;
 
     return `
-      <article class="word-card word-card--${articleSafe}">
+      <article
+        class="word-card word-card--${articleSafe}"
+        data-speak="${escapeHtml(word.german)}"
+        tabindex="0"
+        role="button"
+        aria-label="Nghe phát âm ${escapeHtml(word.german)}"
+      >
         <button
           type="button"
           class="speak-btn"
@@ -728,7 +734,7 @@
     els.btnResetFilters.addEventListener('click', resetAllFilters);
     els.btnEmptyReset.addEventListener('click', resetAllFilters);
 
-    // Card speak button & column header click (event delegation)
+    // Card click, speak button & column header click (event delegation)
     els.wordGrid.addEventListener('click', (e) => {
       const colBtn = e.target.closest('.column-header');
       if (colBtn) {
@@ -744,9 +750,27 @@
       }
 
       const speakBtn = e.target.closest('.speak-btn');
-      if (!speakBtn) return;
-      const text = speakBtn.dataset.speak;
-      if (text) speakGerman(text, speakBtn);
+      if (speakBtn) {
+        const card = speakBtn.closest('.word-card');
+        const text = speakBtn.dataset.speak;
+        if (text) speakGerman(text, card || speakBtn);
+        return;
+      }
+
+      const card = e.target.closest('.word-card');
+      if (card && card.dataset.speak) {
+        speakGerman(card.dataset.speak, card);
+      }
+    });
+
+    els.wordGrid.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const card = e.target.closest('.word-card');
+      if (!card || e.target.closest('.speak-btn')) return;
+      e.preventDefault();
+      if (card.dataset.speak) {
+        speakGerman(card.dataset.speak, card);
+      }
     });
 
     // Quiz events
