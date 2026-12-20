@@ -1,0 +1,502 @@
+[
+  {
+    "id": "mensch",
+    "german": "der Mensch",
+    "article": "der",
+    "noun": "Mensch",
+    "ipa": "/deːɐ̯ mɛnʃ/",
+    "english": "human / person",
+    "vietnamese": "con người",
+    "iconKey": "mensch"
+  },
+  {
+    "id": "mann",
+    "german": "der Mann",
+    "article": "der",
+    "noun": "Mann",
+    "ipa": "/deːɐ̯ man/",
+    "english": "man / husband",
+    "vietnamese": "người đàn ông / chồng",
+    "iconKey": "mann"
+  },
+  {
+    "id": "frau",
+    "german": "die Frau",
+    "article": "die",
+    "noun": "Frau",
+    "ipa": "/diː fʁaʊ̯/",
+    "english": "woman / wife",
+    "vietnamese": "người phụ nữ / vợ",
+    "iconKey": "frau"
+  },
+  {
+    "id": "kind",
+    "german": "das Kind",
+    "article": "das",
+    "noun": "Kind",
+    "ipa": "/das kɪnt/",
+    "english": "child",
+    "vietnamese": "đứa trẻ",
+    "iconKey": "kind"
+  },
+  {
+    "id": "freund",
+    "german": "der Freund",
+    "article": "der",
+    "noun": "Freund",
+    "ipa": "/deːɐ̯ fʁɔʏ̯nt/",
+    "english": "friend (male) / boyfriend",
+    "vietnamese": "bạn (nam) / bạn trai",
+    "iconKey": "freund"
+  },
+  {
+    "id": "familie",
+    "german": "die Familie",
+    "article": "die",
+    "noun": "Familie",
+    "ipa": "/diː faˈmiːli̯ə/",
+    "english": "family",
+    "vietnamese": "gia đình",
+    "iconKey": "familie"
+  },
+  {
+    "id": "name",
+    "german": "der Name",
+    "article": "der",
+    "noun": "Name",
+    "ipa": "/deːɐ̯ ˈnaːmə/",
+    "english": "name",
+    "vietnamese": "tên",
+    "iconKey": "name"
+  },
+  {
+    "id": "wasser",
+    "german": "das Wasser",
+    "article": "das",
+    "noun": "Wasser",
+    "ipa": "/das ˈvasɐ/",
+    "english": "water",
+    "vietnamese": "nước",
+    "iconKey": "wasser"
+  },
+  {
+    "id": "kaffee",
+    "german": "der Kaffee",
+    "article": "der",
+    "noun": "Kaffee",
+    "ipa": "/deːɐ̯ ˈkafe/",
+    "english": "coffee",
+    "vietnamese": "cà phê",
+    "iconKey": "kaffee"
+  },
+  {
+    "id": "tee",
+    "german": "der Tee",
+    "article": "der",
+    "noun": "Tee",
+    "ipa": "/deːɐ̯ teː/",
+    "english": "tea",
+    "vietnamese": "trà",
+    "iconKey": "tee"
+  },
+  {
+    "id": "milch",
+    "german": "die Milch",
+    "article": "die",
+    "noun": "Milch",
+    "ipa": "/diː mɪlç/",
+    "english": "milk",
+    "vietnamese": "sữa",
+    "iconKey": "milch"
+  },
+  {
+    "id": "brot",
+    "german": "das Brot",
+    "article": "das",
+    "noun": "Brot",
+    "ipa": "/das bʁoːt/",
+    "english": "bread",
+    "vietnamese": "bánh mì",
+    "iconKey": "brot"
+  },
+  {
+    "id": "ei",
+    "german": "das Ei",
+    "article": "das",
+    "noun": "Ei",
+    "ipa": "/das aɪ̯/",
+    "english": "egg",
+    "vietnamese": "quả trứng",
+    "iconKey": "ei"
+  },
+  {
+    "id": "fleisch",
+    "german": "das Fleisch",
+    "article": "das",
+    "noun": "Fleisch",
+    "ipa": "/das flaɪ̯ʃ/",
+    "english": "meat",
+    "vietnamese": "thịt",
+    "iconKey": "fleisch"
+  },
+  {
+    "id": "apfel",
+    "german": "der Apfel",
+    "article": "der",
+    "noun": "Apfel",
+    "ipa": "/deːɐ̯ ˈapfl̩/",
+    "english": "apple",
+    "vietnamese": "quả táo",
+    "iconKey": "apfel"
+  },
+  {
+    "id": "kartoffel",
+    "german": "die Kartoffel",
+    "article": "die",
+    "noun": "Kartoffel",
+    "ipa": "/diː kaʁˈtɔfl̩/",
+    "english": "potato",
+    "vietnamese": "củ khoai tây",
+    "iconKey": "kartoffel"
+  },
+  {
+    "id": "essen",
+    "german": "das Essen",
+    "article": "das",
+    "noun": "Essen",
+    "ipa": "/das ˈɛsn̩/",
+    "english": "food / meal",
+    "vietnamese": "đồ ăn / bữa ăn",
+    "iconKey": "essen"
+  },
+  {
+    "id": "zucker",
+    "german": "der Zucker",
+    "article": "der",
+    "noun": "Zucker",
+    "ipa": "/deːɐ̯ ˈtsʊkɐ/",
+    "english": "sugar",
+    "vietnamese": "đường",
+    "iconKey": "zucker"
+  },
+  {
+    "id": "salz",
+    "german": "das Salz",
+    "article": "das",
+    "noun": "Salz",
+    "ipa": "/das zalts/",
+    "english": "salt",
+    "vietnamese": "muối",
+    "iconKey": "salz"
+  },
+  {
+    "id": "haus",
+    "german": "das Haus",
+    "article": "das",
+    "noun": "Haus",
+    "ipa": "/das haʊ̯s/",
+    "english": "house",
+    "vietnamese": "ngôi nhà",
+    "iconKey": "haus"
+  },
+  {
+    "id": "wohnung",
+    "german": "die Wohnung",
+    "article": "die",
+    "noun": "Wohnung",
+    "ipa": "/diː ˈvoːnʊŋ/",
+    "english": "apartment",
+    "vietnamese": "căn hộ",
+    "iconKey": "wohnung"
+  },
+  {
+    "id": "zimmer",
+    "german": "das Zimmer",
+    "article": "das",
+    "noun": "Zimmer",
+    "ipa": "/das ˈtsɪmɐ/",
+    "english": "room",
+    "vietnamese": "căn phòng",
+    "iconKey": "zimmer"
+  },
+  {
+    "id": "tuer",
+    "german": "die Tür",
+    "article": "die",
+    "noun": "Tür",
+    "ipa": "/diː tyːɐ̯/",
+    "english": "door",
+    "vietnamese": "cánh cửa",
+    "iconKey": "tuer"
+  },
+  {
+    "id": "fenster",
+    "german": "das Fenster",
+    "article": "das",
+    "noun": "Fenster",
+    "ipa": "/das ˈfɛnstɐ/",
+    "english": "window",
+    "vietnamese": "cửa sổ",
+    "iconKey": "fenster"
+  },
+  {
+    "id": "tisch",
+    "german": "der Tisch",
+    "article": "der",
+    "noun": "Tisch",
+    "ipa": "/deːɐ̯ tɪʃ/",
+    "english": "table",
+    "vietnamese": "cái bàn",
+    "iconKey": "tisch"
+  },
+  {
+    "id": "stuhl",
+    "german": "der Stuhl",
+    "article": "der",
+    "noun": "Stuhl",
+    "ipa": "/deːɐ̯ ʃtuːl/",
+    "english": "chair",
+    "vietnamese": "cái ghế",
+    "iconKey": "stuhl"
+  },
+  {
+    "id": "bett",
+    "german": "das Bett",
+    "article": "das",
+    "noun": "Bett",
+    "ipa": "/das bɛt/",
+    "english": "bed",
+    "vietnamese": "cái giường",
+    "iconKey": "bett"
+  },
+  {
+    "id": "schluessel",
+    "german": "der Schlüssel",
+    "article": "der",
+    "noun": "Schlüssel",
+    "ipa": "/deːɐ̯ ˈʃlʏsl̩/",
+    "english": "key",
+    "vietnamese": "chìa khóa",
+    "iconKey": "schluessel"
+  },
+  {
+    "id": "handy",
+    "german": "das Handy",
+    "article": "das",
+    "noun": "Handy",
+    "ipa": "/das ˈhɛndi/",
+    "english": "mobile phone",
+    "vietnamese": "điện thoại di động",
+    "iconKey": "handy"
+  },
+  {
+    "id": "tasche",
+    "german": "die Tasche",
+    "article": "die",
+    "noun": "Tasche",
+    "ipa": "/diː ˈtaʃə/",
+    "english": "bag / pocket",
+    "vietnamese": "túi xách / túi áo quần",
+    "iconKey": "tasche"
+  },
+  {
+    "id": "buch",
+    "german": "das Buch",
+    "article": "das",
+    "noun": "Buch",
+    "ipa": "/das buːx/",
+    "english": "book",
+    "vietnamese": "quyển sách",
+    "iconKey": "buch"
+  },
+  {
+    "id": "geld",
+    "german": "das Geld",
+    "article": "das",
+    "noun": "Geld",
+    "ipa": "/das ɡɛlt/",
+    "english": "money",
+    "vietnamese": "tiền",
+    "iconKey": "geld"
+  },
+  {
+    "id": "zeit",
+    "german": "die Zeit",
+    "article": "die",
+    "noun": "Zeit",
+    "ipa": "/diː tsaɪ̯t/",
+    "english": "time",
+    "vietnamese": "thời gian",
+    "iconKey": "zeit"
+  },
+  {
+    "id": "tag",
+    "german": "der Tag",
+    "article": "der",
+    "noun": "Tag",
+    "ipa": "/deːɐ̯ taːk/",
+    "english": "day",
+    "vietnamese": "ngày",
+    "iconKey": "tag"
+  },
+  {
+    "id": "nacht",
+    "german": "die Nacht",
+    "article": "die",
+    "noun": "Nacht",
+    "ipa": "/diː naxt/",
+    "english": "night",
+    "vietnamese": "ban đêm",
+    "iconKey": "nacht"
+  },
+  {
+    "id": "woche",
+    "german": "die Woche",
+    "article": "die",
+    "noun": "Woche",
+    "ipa": "/diː ˈvɔxə/",
+    "english": "week",
+    "vietnamese": "tuần",
+    "iconKey": "woche"
+  },
+  {
+    "id": "monat",
+    "german": "der Monat",
+    "article": "der",
+    "noun": "Monat",
+    "ipa": "/deːɐ̯ ˈmoːnat/",
+    "english": "month",
+    "vietnamese": "tháng",
+    "iconKey": "monat"
+  },
+  {
+    "id": "jahr",
+    "german": "das Jahr",
+    "article": "das",
+    "noun": "Jahr",
+    "ipa": "/das jaːɐ̯/",
+    "english": "year",
+    "vietnamese": "năm",
+    "iconKey": "jahr"
+  },
+  {
+    "id": "uhr",
+    "german": "die Uhr",
+    "article": "die",
+    "noun": "Uhr",
+    "ipa": "/diː uːɐ̯/",
+    "english": "clock / watch / o'clock",
+    "vietnamese": "đồng hồ / giờ",
+    "iconKey": "uhr"
+  },
+  {
+    "id": "wetter",
+    "german": "das Wetter",
+    "article": "das",
+    "noun": "Wetter",
+    "ipa": "/das ˈvɛtɐ/",
+    "english": "weather",
+    "vietnamese": "thời tiết",
+    "iconKey": "wetter"
+  },
+  {
+    "id": "strasse",
+    "german": "die Straße",
+    "article": "die",
+    "noun": "Straße",
+    "ipa": "/diː ˈʃtʁaːsə/",
+    "english": "street",
+    "vietnamese": "con đường",
+    "iconKey": "strasse"
+  },
+  {
+    "id": "stadt",
+    "german": "die Stadt",
+    "article": "die",
+    "noun": "Stadt",
+    "ipa": "/diː ʃtat/",
+    "english": "city",
+    "vietnamese": "thành phố",
+    "iconKey": "stadt"
+  },
+  {
+    "id": "auto",
+    "german": "das Auto",
+    "article": "das",
+    "noun": "Auto",
+    "ipa": "/das ˈaʊ̯to/",
+    "english": "car",
+    "vietnamese": "ô tô",
+    "iconKey": "auto"
+  },
+  {
+    "id": "zug",
+    "german": "der Zug",
+    "article": "der",
+    "noun": "Zug",
+    "ipa": "/deːɐ̯ tsuːk/",
+    "english": "train",
+    "vietnamese": "tàu hỏa",
+    "iconKey": "zug"
+  },
+  {
+    "id": "bus",
+    "german": "der Bus",
+    "article": "der",
+    "noun": "Bus",
+    "ipa": "/deːɐ̯ bʊs/",
+    "english": "bus",
+    "vietnamese": "xe buýt",
+    "iconKey": "bus"
+  },
+  {
+    "id": "arbeit",
+    "german": "die Arbeit",
+    "article": "die",
+    "noun": "Arbeit",
+    "ipa": "/diː ˈaʁbaɪ̯t/",
+    "english": "work / job",
+    "vietnamese": "công việc",
+    "iconKey": "arbeit"
+  },
+  {
+    "id": "schule",
+    "german": "die Schule",
+    "article": "die",
+    "noun": "Schule",
+    "ipa": "/diː ˈʃuːlə/",
+    "english": "school",
+    "vietnamese": "trường học",
+    "iconKey": "schule"
+  },
+  {
+    "id": "problem",
+    "german": "das Problem",
+    "article": "das",
+    "noun": "Problem",
+    "ipa": "/das pʁoˈbleːm/",
+    "english": "problem",
+    "vietnamese": "vấn đề",
+    "iconKey": "problem"
+  },
+  {
+    "id": "frage",
+    "german": "die Frage",
+    "article": "die",
+    "noun": "Frage",
+    "ipa": "/diː ˈfʁaːɡə/",
+    "english": "question",
+    "vietnamese": "câu hỏi",
+    "iconKey": "frage"
+  },
+  {
+    "id": "antwort",
+    "german": "die Antwort",
+    "article": "die",
+    "noun": "Antwort",
+    "ipa": "/diː ˈantvɔʁt/",
+    "english": "answer",
+    "vietnamese": "câu trả lời",
+    "iconKey": "antwort"
+  }
+]
