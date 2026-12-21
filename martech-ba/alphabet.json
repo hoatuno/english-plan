@@ -399,7 +399,8 @@
       "viHint": "ai",
       "example": "das Ei",
       "exampleMeaning": "quả trứng",
-      "audio": "audio/alphabet/combo-ei.mp3"
+      "audio": "audio/alphabet/combo-ei.mp3",
+      "exampleAudio": "audio/alphabet/combo-ei-ex.mp3"
     },
     {
       "id": "ie",
@@ -408,7 +409,8 @@
       "viHint": "i (kéo dài)",
       "example": "die Liebe",
       "exampleMeaning": "tình yêu",
-      "audio": "audio/alphabet/combo-ie.mp3"
+      "audio": "audio/alphabet/combo-ie.mp3",
+      "exampleAudio": "audio/alphabet/combo-ie-ex.mp3"
     },
     {
       "id": "eu",
@@ -417,7 +419,8 @@
       "viHint": "oi",
       "example": "der Freund",
       "exampleMeaning": "người bạn",
-      "audio": "audio/alphabet/combo-eu.mp3"
+      "audio": "audio/alphabet/combo-eu.mp3",
+      "exampleAudio": "audio/alphabet/combo-eu-ex.mp3"
     },
     {
       "id": "ch",
@@ -426,7 +429,8 @@
       "viHint": "kh nhẹ (sau i, e) / kh nặng (sau a, o, u)",
       "example": "die Milch",
       "exampleMeaning": "sữa",
-      "audio": "audio/alphabet/combo-ch.mp3"
+      "audio": "audio/alphabet/combo-ch.mp3",
+      "exampleAudio": "audio/alphabet/combo-ch-ex.mp3"
     },
     {
       "id": "sch",
@@ -435,7 +439,8 @@
       "viHint": "sờ nặng (tròn môi)",
       "example": "die Schule",
       "exampleMeaning": "trường học",
-      "audio": "audio/alphabet/combo-sch.mp3"
+      "audio": "audio/alphabet/combo-sch.mp3",
+      "exampleAudio": "audio/alphabet/combo-sch-ex.mp3"
     },
     {
       "id": "sp-st",
@@ -444,7 +449,8 @@
       "viHint": "shp / sht",
       "example": "die Straße",
       "exampleMeaning": "con đường",
-      "audio": "audio/alphabet/combo-sp-st.mp3"
+      "audio": "audio/alphabet/combo-sp-st.mp3",
+      "exampleAudio": "audio/alphabet/combo-sp-st-ex.mp3"
     },
     {
       "id": "tsch",
@@ -453,7 +459,8 @@
       "viHint": "chờ nặng",
       "example": "Deutsch",
       "exampleMeaning": "tiếng Đức",
-      "audio": "audio/alphabet/combo-tsch.mp3"
+      "audio": "audio/alphabet/combo-tsch.mp3",
+      "exampleAudio": "audio/alphabet/combo-tsch-ex.mp3"
     },
     {
       "id": "pf",
@@ -462,7 +469,8 @@
       "viHint": "p-fờ (bật môi)",
       "example": "der Apfel",
       "exampleMeaning": "quả táo",
-      "audio": "audio/alphabet/combo-pf.mp3"
+      "audio": "audio/alphabet/combo-pf.mp3",
+      "exampleAudio": "audio/alphabet/combo-pf-ex.mp3"
     },
     {
       "id": "qu",
@@ -471,7 +479,8 @@
       "viHint": "k-vờ",
       "example": "die Quelle",
       "exampleMeaning": "nguồn",
-      "audio": "audio/alphabet/combo-qu.mp3"
+      "audio": "audio/alphabet/combo-qu.mp3",
+      "exampleAudio": "audio/alphabet/combo-qu-ex.mp3"
     },
     {
       "id": "z",
@@ -480,7 +489,8 @@
       "viHint": "tsờ",
       "example": "die Zeit",
       "exampleMeaning": "thời gian",
-      "audio": "audio/alphabet/combo-z.mp3"
+      "audio": "audio/alphabet/combo-z.mp3",
+      "exampleAudio": "audio/alphabet/combo-z-ex.mp3"
     }
   ]
 }

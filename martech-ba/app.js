@@ -1045,6 +1045,16 @@
     }
 
     const handleAlphabetGridClick = (e) => {
+      const exBtn = e.target.closest('.digraph-example-btn');
+      if (exBtn) {
+        e.stopPropagation();
+        stopSpellingSequence();
+        const audio = exBtn.dataset.audio;
+        const fallbackText = exBtn.dataset.speakText || '';
+        if (audio) playBundledOrSpeak(audio, fallbackText, exBtn);
+        return;
+      }
+
       const card = e.target.closest('.letter-card, .digraph-card');
       if (!card) return;
       stopSpellingSequence();
@@ -1054,6 +1064,7 @@
     };
     const handleAlphabetGridKeydown = (e) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
+      if (e.target.closest('.digraph-example-btn')) return;
       const card = e.target.closest('.letter-card, .digraph-card');
       if (!card) return;
       e.preventDefault();
@@ -1225,7 +1236,15 @@
               <span class="digraph-ipa">${escapeHtml(d.ipa)}</span>
             </div>
             <div class="digraph-hint">Đọc như: ${escapeHtml(d.viHint)}</div>
-            <div class="digraph-example">${escapeHtml(d.example)} • ${escapeHtml(d.exampleMeaning)}</div>
+            <button
+              type="button"
+              class="digraph-example-btn"
+              data-audio="${escapeHtml(d.exampleAudio || d.audio)}"
+              data-speak-text="${escapeHtml(d.example)}"
+              aria-label="Nghe từ mẫu ${escapeHtml(d.example)}"
+            >
+              🔊 ${escapeHtml(d.example)} • ${escapeHtml(d.exampleMeaning)}
+            </button>
           </article>
         `
         )

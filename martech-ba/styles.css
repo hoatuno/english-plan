@@ -1385,6 +1385,12 @@ body {
   color: var(--text-primary);
 }
 
+.section-subtitle {
+  margin: -4px 0 10px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
 /* Tab 2: Alphabet & Word Speller */
 .speller-controls {
   display: flex;
@@ -1565,6 +1571,36 @@ body {
 .digraph-example {
   font-size: 0.76rem;
   color: var(--text-secondary);
+}
+
+.digraph-example-btn {
+  margin-top: 4px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-cream);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.digraph-example-btn:hover {
+  background: var(--surface-soft);
+  color: var(--text-primary);
+}
+
+.digraph-example-btn.is-speaking {
+  background: var(--der-bg);
+  border-color: var(--der-accent);
+  color: var(--der-dark);
 }
 
 /* Tab 3: Numbers 1 - 100,000 */
