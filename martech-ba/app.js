@@ -256,19 +256,30 @@
     }, 2800);
   }
 
-  // Audio Playback (Bundled German MP3s -> local de-DE SpeechSynthesis -> Google TTS fallback)
-  let activeAudio = null;
+  // Audio Playback (Single shared Audio + monotonic playbackToken for 100% deterministic playback)
+  const sharedAudio = new Audio();
+  sharedAudio.preload = 'auto';
+  let playbackToken = 0;
   let activeSpeakingEl = null;
+  let pendingSpellerResolve = null;
+
+  function resolvePendingSpeller() {
+    if (typeof pendingSpellerResolve === 'function') {
+      const resolve = pendingSpellerResolve;
+      pendingSpellerResolve = null;
+      resolve();
+    }
+  }
 
   function stopCurrentSpeech() {
-    if (activeAudio) {
-      try {
-        activeAudio.pause();
-        activeAudio.currentTime = 0;
-      } catch (_) {
-        // ignore
-      }
-      activeAudio = null;
+    playbackToken += 1;
+    sharedAudio.onended = null;
+    sharedAudio.onerror = null;
+    try {
+      sharedAudio.pause();
+      sharedAudio.currentTime = 0;
+    } catch (_) {
+      // ignore
     }
     if ('speechSynthesis' in window) {
       try {
@@ -281,36 +292,55 @@
       activeSpeakingEl.classList.remove('is-speaking');
       activeSpeakingEl = null;
     }
+    resolvePendingSpeller();
   }
 
-  function playAudioSrc(src, el, onFallback) {
-    const audio = new Audio(src);
-    activeAudio = audio;
+  function playAudioSrc(src, el, onFallback, isBundled = false) {
+    const token = ++playbackToken;
+    sharedAudio.onended = null;
+    sharedAudio.onerror = null;
+
     const clear = () => {
-      if (activeAudio === audio) activeAudio = null;
+      if (token !== playbackToken) return;
       if (el) el.classList.remove('is-speaking');
       if (activeSpeakingEl === el) activeSpeakingEl = null;
     };
-    audio.addEventListener('ended', clear, { once: true });
-    audio.addEventListener(
-      'error',
-      () => {
-        clear();
-        if (typeof onFallback === 'function') onFallback();
-      },
-      { once: true }
-    );
-    const playPromise = audio.play();
+
+    sharedAudio.onended = clear;
+    sharedAudio.onerror = () => {
+      if (token !== playbackToken) return;
+      clear();
+      if (isBundled) {
+        showToast('Không tải được file âm thanh.');
+      } else if (typeof onFallback === 'function') {
+        onFallback();
+      }
+    };
+
+    try {
+      sharedAudio.src = src;
+      sharedAudio.currentTime = 0;
+    } catch (_) {
+      // ignore if currentTime cannot be set before metadata loads
+    }
+
+    const playPromise = sharedAudio.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch((err) => {
+        if (token !== playbackToken || (err && err.name === 'AbortError')) return;
         console.warn('Audio play failed:', err);
         clear();
-        if (typeof onFallback === 'function') onFallback();
+        if (isBundled) {
+          showToast('Không tải được file âm thanh.');
+        } else if (typeof onFallback === 'function') {
+          onFallback();
+        }
       });
     }
   }
 
   function speakWithGermanVoiceOrTts(text, el) {
+    const token = playbackToken;
     if ('speechSynthesis' in window) {
       try {
         const voices = window.speechSynthesis.getVoices();
@@ -321,6 +351,7 @@
           utterance.voice = deVoice;
           utterance.rate = 0.92;
           const clear = () => {
+            if (token !== playbackToken) return;
             if (el) el.classList.remove('is-speaking');
             if (activeSpeakingEl === el) activeSpeakingEl = null;
           };
@@ -337,9 +368,14 @@
     const ttsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=de&q=${encodeURIComponent(
       text
     )}`;
-    playAudioSrc(ttsUrl, el, () => {
-      showToast('Không thể phát âm tiếng Đức khi ngoại tuyến.');
-    });
+    playAudioSrc(
+      ttsUrl,
+      el,
+      () => {
+        showToast('Không thể phát âm tiếng Đức khi ngoại tuyến.');
+      },
+      false
+    );
   }
 
   function speakGerman(wordOrText, buttonEl) {
@@ -364,13 +400,7 @@
 
     const bundledSrc = wordObj && wordObj.audio ? wordObj.audio : null;
     if (bundledSrc) {
-      playAudioSrc(bundledSrc, buttonEl, () => {
-        if (buttonEl) {
-          buttonEl.classList.add('is-speaking');
-          activeSpeakingEl = buttonEl;
-        }
-        speakWithGermanVoiceOrTts(text, buttonEl);
-      });
+      playAudioSrc(bundledSrc, buttonEl, null, true);
       return;
     }
 
@@ -1130,15 +1160,7 @@
       activeSpeakingEl = el;
     }
     if (src) {
-      playAudioSrc(src, el, () => {
-        if (fallbackText) {
-          if (el) {
-            el.classList.add('is-speaking');
-            activeSpeakingEl = el;
-          }
-          speakWithGermanVoiceOrTts(fallbackText, el);
-        }
-      });
+      playAudioSrc(src, el, null, true);
       return;
     }
     if (fallbackText) speakWithGermanVoiceOrTts(fallbackText, el);
@@ -1265,6 +1287,7 @@
   function stopSpellingSequence() {
     state.spellerRunId += 1;
     state.isSpelling = false;
+    resolvePendingSpeller();
     if (els.btnSpellPlay) els.btnSpellPlay.textContent = 'Đánh vần lần lượt';
     if (els.spellerChips) {
       els.spellerChips.querySelectorAll('.speller-chip.is-speaking').forEach((c) => {
@@ -1273,26 +1296,45 @@
     }
   }
 
-  function playSingleAudioAsync(src, fallbackText) {
+  function playSingleAudioAsync(src) {
     return new Promise((resolve) => {
-      const audio = new Audio(src);
-      activeAudio = audio;
+      resolvePendingSpeller();
+      const token = ++playbackToken;
+      sharedAudio.onended = null;
+      sharedAudio.onerror = null;
+
       const done = () => {
-        if (activeAudio === audio) activeAudio = null;
+        if (pendingSpellerResolve === done) pendingSpellerResolve = null;
         resolve();
       };
-      audio.addEventListener('ended', done, { once: true });
-      audio.addEventListener(
-        'error',
-        () => {
-          done();
-          if (fallbackText) speakWithGermanVoiceOrTts(fallbackText, null);
-        },
-        { once: true }
-      );
-      const p = audio.play();
+      pendingSpellerResolve = done;
+
+      sharedAudio.onended = () => {
+        if (token !== playbackToken) return;
+        done();
+      };
+      sharedAudio.onerror = () => {
+        if (token !== playbackToken) return;
+        done();
+      };
+
+      try {
+        sharedAudio.src = src;
+        sharedAudio.currentTime = 0;
+      } catch (_) {
+        // ignore
+      }
+
+      const p = sharedAudio.play();
       if (p && typeof p.catch === 'function') {
-        p.catch(() => done());
+        p.catch((err) => {
+          if (token !== playbackToken || (err && err.name === 'AbortError')) {
+            done();
+            return;
+          }
+          console.warn('Speller audio play failed:', err);
+          done();
+        });
       }
     });
   }
