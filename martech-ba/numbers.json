@@ -1,0 +1,701 @@
+{
+  "groups": [
+    {
+      "id": "0-20",
+      "title": "0 – 20 (Cơ bản)",
+      "note": "Học thuộc lòng từng số. Chú ý 16 (sechzehn) bỏ 's', 17 (siebzehn) bỏ 'en'."
+    },
+    {
+      "id": "21-99",
+      "title": "21 – 99 (Đảo ngược: Đơn vị + und + Chục)",
+      "note": "Đọc hàng đơn vị TRƯỚC hàng chục: 21 = ein-und-zwanzig (1 và 20). Số 30 viết là dreißig."
+    },
+    {
+      "id": "100-999",
+      "title": "100 – 999 (Hàng trăm)",
+      "note": "Ghép liền thành 1 từ: (ein)hundert + phần còn lại."
+    },
+    {
+      "id": "1000-100000",
+      "title": "1.000 – 100.000 (Hàng nghìn)",
+      "note": "Tiếng Đức dùng dấu chấm (.) tách hàng nghìn: 1.000 = eintausend, 100.000 = einhunderttausend."
+    }
+  ],
+  "numbers": [
+    {
+      "value": 0,
+      "display": "0",
+      "german": "null",
+      "breakdown": "null",
+      "ipa": "/nʊl/",
+      "group": "0-20",
+      "audio": "audio/numbers/0.mp3"
+    },
+    {
+      "value": 1,
+      "display": "1",
+      "german": "eins",
+      "breakdown": "eins",
+      "ipa": "/aɪ̯ns/",
+      "group": "0-20",
+      "audio": "audio/numbers/1.mp3"
+    },
+    {
+      "value": 2,
+      "display": "2",
+      "german": "zwei",
+      "breakdown": "zwei",
+      "ipa": "/tsvaɪ̯/",
+      "group": "0-20",
+      "audio": "audio/numbers/2.mp3"
+    },
+    {
+      "value": 3,
+      "display": "3",
+      "german": "drei",
+      "breakdown": "drei",
+      "ipa": "/dʁaɪ̯/",
+      "group": "0-20",
+      "audio": "audio/numbers/3.mp3"
+    },
+    {
+      "value": 4,
+      "display": "4",
+      "german": "vier",
+      "breakdown": "vier",
+      "ipa": "/fiːɐ̯/",
+      "group": "0-20",
+      "audio": "audio/numbers/4.mp3"
+    },
+    {
+      "value": 5,
+      "display": "5",
+      "german": "fünf",
+      "breakdown": "fünf",
+      "ipa": "/fʏnf/",
+      "group": "0-20",
+      "audio": "audio/numbers/5.mp3"
+    },
+    {
+      "value": 6,
+      "display": "6",
+      "german": "sechs",
+      "breakdown": "sechs",
+      "ipa": "/zɛks/",
+      "group": "0-20",
+      "audio": "audio/numbers/6.mp3"
+    },
+    {
+      "value": 7,
+      "display": "7",
+      "german": "sieben",
+      "breakdown": "sieben",
+      "ipa": "/ˈziːbn̩/",
+      "group": "0-20",
+      "audio": "audio/numbers/7.mp3"
+    },
+    {
+      "value": 8,
+      "display": "8",
+      "german": "acht",
+      "breakdown": "acht",
+      "ipa": "/axt/",
+      "group": "0-20",
+      "audio": "audio/numbers/8.mp3"
+    },
+    {
+      "value": 9,
+      "display": "9",
+      "german": "neun",
+      "breakdown": "neun",
+      "ipa": "/nɔʏ̯n/",
+      "group": "0-20",
+      "audio": "audio/numbers/9.mp3"
+    },
+    {
+      "value": 10,
+      "display": "10",
+      "german": "zehn",
+      "breakdown": "zehn",
+      "ipa": "/tseːn/",
+      "group": "0-20",
+      "audio": "audio/numbers/10.mp3"
+    },
+    {
+      "value": 11,
+      "display": "11",
+      "german": "elf",
+      "breakdown": "elf",
+      "ipa": "/ɛlf/",
+      "group": "0-20",
+      "audio": "audio/numbers/11.mp3"
+    },
+    {
+      "value": 12,
+      "display": "12",
+      "german": "zwölf",
+      "breakdown": "zwölf",
+      "ipa": "/tsvœlf/",
+      "group": "0-20",
+      "audio": "audio/numbers/12.mp3"
+    },
+    {
+      "value": 13,
+      "display": "13",
+      "german": "dreizehn",
+      "breakdown": "drei · zehn",
+      "ipa": "/ˈdʁaɪ̯tseːn/",
+      "group": "0-20",
+      "audio": "audio/numbers/13.mp3"
+    },
+    {
+      "value": 14,
+      "display": "14",
+      "german": "vierzehn",
+      "breakdown": "vier · zehn",
+      "ipa": "/ˈfɪʁtseːn/",
+      "group": "0-20",
+      "audio": "audio/numbers/14.mp3"
+    },
+    {
+      "value": 15,
+      "display": "15",
+      "german": "fünfzehn",
+      "breakdown": "fünf · zehn",
+      "ipa": "/ˈfʏnftseːn/",
+      "group": "0-20",
+      "audio": "audio/numbers/15.mp3"
+    },
+    {
+      "value": 16,
+      "display": "16",
+      "german": "sechzehn",
+      "breakdown": "sech · zehn",
+      "ipa": "/ˈzɛçtseːn/",
+      "group": "0-20",
+      "audio": "audio/numbers/16.mp3"
+    },
+    {
+      "value": 17,
+      "display": "17",
+      "german": "siebzehn",
+      "breakdown": "sieb · zehn",
+      "ipa": "/ˈziːptseːn/",
+      "group": "0-20",
+      "audio": "audio/numbers/17.mp3"
+    },
+    {
+      "value": 18,
+      "display": "18",
+      "german": "achtzehn",
+      "breakdown": "acht · zehn",
+      "ipa": "/ˈaxttseːn/",
+      "group": "0-20",
+      "audio": "audio/numbers/18.mp3"
+    },
+    {
+      "value": 19,
+      "display": "19",
+      "german": "neunzehn",
+      "breakdown": "neun · zehn",
+      "ipa": "/ˈnɔʏ̯ntseːn/",
+      "group": "0-20",
+      "audio": "audio/numbers/19.mp3"
+    },
+    {
+      "value": 20,
+      "display": "20",
+      "german": "zwanzig",
+      "breakdown": "zwanzig",
+      "ipa": "/ˈtsvantsɪç/",
+      "group": "0-20",
+      "audio": "audio/numbers/20.mp3"
+    },
+    {
+      "value": 21,
+      "display": "21",
+      "german": "einundzwanzig",
+      "breakdown": "ein · und · zwanzig",
+      "ipa": "/aɪ̯nʊnttsvantsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/21.mp3"
+    },
+    {
+      "value": 22,
+      "display": "22",
+      "german": "zweiundzwanzig",
+      "breakdown": "zwei · und · zwanzig",
+      "ipa": "/tsvaɪ̯ʊnttsvantsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/22.mp3"
+    },
+    {
+      "value": 23,
+      "display": "23",
+      "german": "dreiundzwanzig",
+      "breakdown": "drei · und · zwanzig",
+      "ipa": "/dʁaɪ̯ʊnttsvantsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/23.mp3"
+    },
+    {
+      "value": 24,
+      "display": "24",
+      "german": "vierundzwanzig",
+      "breakdown": "vier · und · zwanzig",
+      "ipa": "/fiːɐ̯ʊnttsvantsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/24.mp3"
+    },
+    {
+      "value": 25,
+      "display": "25",
+      "german": "fünfundzwanzig",
+      "breakdown": "fünf · und · zwanzig",
+      "ipa": "/fʏnfʊnttsvantsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/25.mp3"
+    },
+    {
+      "value": 26,
+      "display": "26",
+      "german": "sechsundzwanzig",
+      "breakdown": "sechs · und · zwanzig",
+      "ipa": "/zɛksʊnttsvantsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/26.mp3"
+    },
+    {
+      "value": 27,
+      "display": "27",
+      "german": "siebenundzwanzig",
+      "breakdown": "sieben · und · zwanzig",
+      "ipa": "/ziːbn̩ʊnttsvantsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/27.mp3"
+    },
+    {
+      "value": 28,
+      "display": "28",
+      "german": "achtundzwanzig",
+      "breakdown": "acht · und · zwanzig",
+      "ipa": "/axtʊnttsvantsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/28.mp3"
+    },
+    {
+      "value": 29,
+      "display": "29",
+      "german": "neunundzwanzig",
+      "breakdown": "neun · und · zwanzig",
+      "ipa": "/nɔʏ̯nʊnttsvantsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/29.mp3"
+    },
+    {
+      "value": 30,
+      "display": "30",
+      "german": "dreißig",
+      "breakdown": "dreißig",
+      "ipa": "/ˈdʁaɪ̯sɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/30.mp3"
+    },
+    {
+      "value": 31,
+      "display": "31",
+      "german": "einunddreißig",
+      "breakdown": "ein · und · dreißig",
+      "ipa": "/aɪ̯nʊntdʁaɪ̯sɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/31.mp3"
+    },
+    {
+      "value": 35,
+      "display": "35",
+      "german": "fünfunddreißig",
+      "breakdown": "fünf · und · dreißig",
+      "ipa": "/fʏnfʊntdʁaɪ̯sɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/35.mp3"
+    },
+    {
+      "value": 40,
+      "display": "40",
+      "german": "vierzig",
+      "breakdown": "vierzig",
+      "ipa": "/ˈfɪʁtsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/40.mp3"
+    },
+    {
+      "value": 42,
+      "display": "42",
+      "german": "zweiundvierzig",
+      "breakdown": "zwei · und · vierzig",
+      "ipa": "/tsvaɪ̯ʊntfɪʁtsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/42.mp3"
+    },
+    {
+      "value": 45,
+      "display": "45",
+      "german": "fünfundvierzig",
+      "breakdown": "fünf · und · vierzig",
+      "ipa": "/fʏnfʊntfɪʁtsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/45.mp3"
+    },
+    {
+      "value": 50,
+      "display": "50",
+      "german": "fünfzig",
+      "breakdown": "fünfzig",
+      "ipa": "/ˈfʏnftsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/50.mp3"
+    },
+    {
+      "value": 55,
+      "display": "55",
+      "german": "fünfundfünfzig",
+      "breakdown": "fünf · und · fünfzig",
+      "ipa": "/fʏnfʊntfʏnftsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/55.mp3"
+    },
+    {
+      "value": 60,
+      "display": "60",
+      "german": "sechzig",
+      "breakdown": "sechzig",
+      "ipa": "/ˈzɛçtsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/60.mp3"
+    },
+    {
+      "value": 67,
+      "display": "67",
+      "german": "siebenundsechzig",
+      "breakdown": "sieben · und · sechzig",
+      "ipa": "/ziːbn̩ʊntzɛçtsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/67.mp3"
+    },
+    {
+      "value": 70,
+      "display": "70",
+      "german": "siebzig",
+      "breakdown": "siebzig",
+      "ipa": "/ˈziːptsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/70.mp3"
+    },
+    {
+      "value": 75,
+      "display": "75",
+      "german": "fünfundsiebzig",
+      "breakdown": "fünf · und · siebzig",
+      "ipa": "/fʏnfʊntziːptsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/75.mp3"
+    },
+    {
+      "value": 80,
+      "display": "80",
+      "german": "achtzig",
+      "breakdown": "achtzig",
+      "ipa": "/ˈaxttsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/80.mp3"
+    },
+    {
+      "value": 88,
+      "display": "88",
+      "german": "achtundachtzig",
+      "breakdown": "acht · und · achtzig",
+      "ipa": "/axtʊntaxttsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/88.mp3"
+    },
+    {
+      "value": 90,
+      "display": "90",
+      "german": "neunzig",
+      "breakdown": "neunzig",
+      "ipa": "/ˈnɔʏ̯ntsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/90.mp3"
+    },
+    {
+      "value": 99,
+      "display": "99",
+      "german": "neunundneunzig",
+      "breakdown": "neun · und · neunzig",
+      "ipa": "/nɔʏ̯nʊntnɔʏ̯ntsɪç/",
+      "group": "21-99",
+      "audio": "audio/numbers/99.mp3"
+    },
+    {
+      "value": 100,
+      "display": "100",
+      "german": "einhundert",
+      "breakdown": "ein · hundert",
+      "ipa": "/aɪ̯nˈhʊndɐt/",
+      "group": "100-999",
+      "audio": "audio/numbers/100.mp3"
+    },
+    {
+      "value": 101,
+      "display": "101",
+      "german": "einhunderteins",
+      "breakdown": "ein · hundert · eins",
+      "ipa": "/aɪ̯nˈhʊndɐtaɪ̯ns/",
+      "group": "100-999",
+      "audio": "audio/numbers/101.mp3"
+    },
+    {
+      "value": 115,
+      "display": "115",
+      "german": "einhundertfünfzehn",
+      "breakdown": "ein · hundert · fünf · zehn",
+      "ipa": "/aɪ̯nˈhʊndɐtfʏnftseːn/",
+      "group": "100-999",
+      "audio": "audio/numbers/115.mp3"
+    },
+    {
+      "value": 125,
+      "display": "125",
+      "german": "einhundertfünfundzwanzig",
+      "breakdown": "ein · hundert · fünf · und · zwanzig",
+      "ipa": "/aɪ̯nˈhʊndɐtfʏnfʊnttsvantsɪç/",
+      "group": "100-999",
+      "audio": "audio/numbers/125.mp3"
+    },
+    {
+      "value": 200,
+      "display": "200",
+      "german": "zweihundert",
+      "breakdown": "zwei · hundert",
+      "ipa": "/tsvaɪ̯ˈhʊndɐt/",
+      "group": "100-999",
+      "audio": "audio/numbers/200.mp3"
+    },
+    {
+      "value": 250,
+      "display": "250",
+      "german": "zweihundertfünfzig",
+      "breakdown": "zwei · hundert · fünfzig",
+      "ipa": "/tsvaɪ̯ˈhʊndɐtfʏnftsɪç/",
+      "group": "100-999",
+      "audio": "audio/numbers/250.mp3"
+    },
+    {
+      "value": 300,
+      "display": "300",
+      "german": "dreihundert",
+      "breakdown": "drei · hundert",
+      "ipa": "/dʁaɪ̯ˈhʊndɐt/",
+      "group": "100-999",
+      "audio": "audio/numbers/300.mp3"
+    },
+    {
+      "value": 400,
+      "display": "400",
+      "german": "vierhundert",
+      "breakdown": "vier · hundert",
+      "ipa": "/fiːɐ̯ˈhʊndɐt/",
+      "group": "100-999",
+      "audio": "audio/numbers/400.mp3"
+    },
+    {
+      "value": 500,
+      "display": "500",
+      "german": "fünfhundert",
+      "breakdown": "fünf · hundert",
+      "ipa": "/fʏnfˈhʊndɐt/",
+      "group": "100-999",
+      "audio": "audio/numbers/500.mp3"
+    },
+    {
+      "value": 600,
+      "display": "600",
+      "german": "sechshundert",
+      "breakdown": "sechs · hundert",
+      "ipa": "/zɛksˈhʊndɐt/",
+      "group": "100-999",
+      "audio": "audio/numbers/600.mp3"
+    },
+    {
+      "value": 700,
+      "display": "700",
+      "german": "siebenhundert",
+      "breakdown": "sieben · hundert",
+      "ipa": "/ziːbn̩ˈhʊndɐt/",
+      "group": "100-999",
+      "audio": "audio/numbers/700.mp3"
+    },
+    {
+      "value": 800,
+      "display": "800",
+      "german": "achthundert",
+      "breakdown": "acht · hundert",
+      "ipa": "/axtˈhʊndɐt/",
+      "group": "100-999",
+      "audio": "audio/numbers/800.mp3"
+    },
+    {
+      "value": 900,
+      "display": "900",
+      "german": "neunhundert",
+      "breakdown": "neun · hundert",
+      "ipa": "/nɔʏ̯nˈhʊndɐt/",
+      "group": "100-999",
+      "audio": "audio/numbers/900.mp3"
+    },
+    {
+      "value": 999,
+      "display": "999",
+      "german": "neunhundertneunundneunzig",
+      "breakdown": "neun · hundert · neun · und · neunzig",
+      "ipa": "/nɔʏ̯nˈhʊndɐtnɔʏ̯nʊntnɔʏ̯ntsɪç/",
+      "group": "100-999",
+      "audio": "audio/numbers/999.mp3"
+    },
+    {
+      "value": 1000,
+      "display": "1.000",
+      "german": "eintausend",
+      "breakdown": "ein · tausend",
+      "ipa": "/aɪ̯nˈtaʊ̯zn̩t/",
+      "group": "1000-100000",
+      "audio": "audio/numbers/1000.mp3"
+    },
+    {
+      "value": 1250,
+      "display": "1.250",
+      "german": "eintausendzweihundertfünfzig",
+      "breakdown": "ein · tausend · zwei · hundert · fünfzig",
+      "ipa": "/aɪ̯nˈtaʊ̯zn̩ttsvaɪ̯ˈhʊndɐtfʏnftsɪç/",
+      "group": "1000-100000",
+      "audio": "audio/numbers/1250.mp3"
+    },
+    {
+      "value": 1500,
+      "display": "1.500",
+      "german": "eintausendfünfhundert",
+      "breakdown": "ein · tausend · fünf · hundert",
+      "ipa": "/aɪ̯nˈtaʊ̯zn̩tfʏnfˈhʊndɐt/",
+      "group": "1000-100000",
+      "audio": "audio/numbers/1500.mp3"
+    },
+    {
+      "value": 2000,
+      "display": "2.000",
+      "german": "zweitausend",
+      "breakdown": "zwei · tausend",
+      "ipa": "/tsvaɪ̯ˈtaʊ̯zn̩t/",
+      "group": "1000-100000",
+      "audio": "audio/numbers/2000.mp3"
+    },
+    {
+      "value": 2026,
+      "display": "2.026",
+      "german": "zweitausendsechsundzwanzig",
+      "breakdown": "zwei · tausend · sechs · und · zwanzig",
+      "ipa": "/tsvaɪ̯ˈtaʊ̯zn̩tzɛksʊnttsvantsɪç/",
+      "group": "1000-100000",
+      "audio": "audio/numbers/2026.mp3"
+    },
+    {
+      "value": 3000,
+      "display": "3.000",
+      "german": "dreitausend",
+      "breakdown": "drei · tausend",
+      "ipa": "/dʁaɪ̯ˈtaʊ̯zn̩t/",
+      "group": "1000-100000",
+      "audio": "audio/numbers/3000.mp3"
+    },
+    {
+      "value": 5000,
+      "display": "5.000",
+      "german": "fünftausend",
+      "breakdown": "fünf · tausend",
+      "ipa": "/fʏnfˈtaʊ̯zn̩t/",
+      "group": "1000-100000",
+      "audio": "audio/numbers/5000.mp3"
+    },
+    {
+      "value": 10000,
+      "display": "10.000",
+      "german": "zehntausend",
+      "breakdown": "zehn · tausend",
+      "ipa": "/tseːnˈtaʊ̯zn̩t/",
+      "group": "1000-100000",
+      "audio": "audio/numbers/10000.mp3"
+    },
+    {
+      "value": 15000,
+      "display": "15.000",
+      "german": "fünfzehntausend",
+      "breakdown": "fünf · zehn · tausend",
+      "ipa": "/ˈfʏnftseːnˈtaʊ̯zn̩t/",
+      "group": "1000-100000",
+      "audio": "audio/numbers/15000.mp3"
+    },
+    {
+      "value": 20000,
+      "display": "20.000",
+      "german": "zwanzigtausend",
+      "breakdown": "zwanzig · tausend",
+      "ipa": "/ˈtsvantsɪçˈtaʊ̯zn̩t/",
+      "group": "1000-100000",
+      "audio": "audio/numbers/20000.mp3"
+    },
+    {
+      "value": 25000,
+      "display": "25.000",
+      "german": "fünfundzwanzigtausend",
+      "breakdown": "fünf · und · zwanzig · tausend",
+      "ipa": "/fʏnfʊnttsvantsɪçˈtaʊ̯zn̩t/",
+      "group": "1000-100000",
+      "audio": "audio/numbers/25000.mp3"
+    },
+    {
+      "value": 50000,
+      "display": "50.000",
+      "german": "fünfzigtausend",
+      "breakdown": "fünfzig · tausend",
+      "ipa": "/ˈfʏnftsɪçˈtaʊ̯zn̩t/",
+      "group": "1000-100000",
+      "audio": "audio/numbers/50000.mp3"
+    },
+    {
+      "value": 75000,
+      "display": "75.000",
+      "german": "fünfundsiebzigtausend",
+      "breakdown": "fünf · und · siebzig · tausend",
+      "ipa": "/fʏnfʊntziːptsɪçˈtaʊ̯zn̩t/",
+      "group": "1000-100000",
+      "audio": "audio/numbers/75000.mp3"
+    },
+    {
+      "value": 99999,
+      "display": "99.999",
+      "german": "neunundneunzigtausendneunhundertneunundneunzig",
+      "breakdown": "neun · und · neunzig · tausend · neun · hundert · neun · und · neunzig",
+      "ipa": "/nɔʏ̯nʊntnɔʏ̯ntsɪçˈtaʊ̯zn̩tnɔʏ̯nˈhʊndɐtnɔʏ̯nʊntnɔʏ̯ntsɪç/",
+      "group": "1000-100000",
+      "audio": "audio/numbers/99999.mp3"
+    },
+    {
+      "value": 100000,
+      "display": "100.000",
+      "german": "einhunderttausend",
+      "breakdown": "ein · hundert · tausend",
+      "ipa": "/aɪ̯nˈhʊndɐtˈtaʊ̯zn̩t/",
+      "group": "1000-100000",
+      "audio": "audio/numbers/100000.mp3"
+    }
+  ]
+}

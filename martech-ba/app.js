@@ -5,9 +5,23 @@
   const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
   const state = {
+    activeTab: 'vocab', // 'vocab' | 'alphabet' | 'numbers'
     baseWords: [],
     customWords: [],
     allWords: [],
+    alphabetData: { letters: [], digraphs: [] },
+    numbersData: { groups: [], numbers: [] },
+    numberGroupFilter: 'all',
+    spellerRunId: 0,
+    isSpelling: false,
+    numberQuiz: {
+      mode: false,
+      current: null,
+      answered: false,
+      correct: 0,
+      total: 0,
+      streak: 0,
+    },
     mode: 'cards', // 'cards' | 'quiz'
     genderFilter: 'all', // 'all' | 'der' | 'die' | 'das'
     azLang: 'de', // 'de' | 'vi' | 'en'
@@ -30,6 +44,40 @@
     btnModeQuiz: document.getElementById('btn-mode-quiz'),
     cardsView: document.getElementById('cards-view'),
     quizView: document.getElementById('quiz-view'),
+
+    // Top-level Nav & Tab Panels
+    mainNavBtns: document.querySelectorAll('.main-nav-btn'),
+    tabPanels: {
+      vocab: document.getElementById('tab-vocab'),
+      alphabet: document.getElementById('tab-alphabet'),
+      numbers: document.getElementById('tab-numbers'),
+    },
+
+    // Alphabet Tab
+    spellerInput: document.getElementById('speller-input'),
+    btnSpellPlay: document.getElementById('btn-spell-play'),
+    spellerChips: document.getElementById('speller-chips'),
+    alphabetStandardGrid: document.getElementById('alphabet-standard-grid'),
+    alphabetSpecialGrid: document.getElementById('alphabet-special-grid'),
+    digraphsGrid: document.getElementById('digraphs-grid'),
+
+    // Numbers Tab
+    numberInput: document.getElementById('number-input'),
+    btnNumberRandom: document.getElementById('btn-number-random'),
+    btnNumberSpeak: document.getElementById('btn-number-speak'),
+    converterGerman: document.getElementById('converter-german'),
+    converterBreakdown: document.getElementById('converter-breakdown'),
+    btnToggleNumberQuiz: document.getElementById('btn-toggle-number-quiz'),
+    numberQuizPanel: document.getElementById('number-quiz-panel'),
+    numbersBrowsePanel: document.getElementById('numbers-browse-panel'),
+    numQuizScore: document.getElementById('num-quiz-score'),
+    numQuizStreak: document.getElementById('num-quiz-streak'),
+    btnNumQuizReplay: document.getElementById('btn-num-quiz-replay'),
+    numQuizChoices: document.getElementById('num-quiz-choices'),
+    numQuizFeedback: document.getElementById('num-quiz-feedback'),
+    btnNumQuizNext: document.getElementById('btn-num-quiz-next'),
+    numberGroupPills: document.getElementById('number-group-pills'),
+    numbersGroupsContainer: document.getElementById('numbers-groups-container'),
 
     btnToggleTheory: document.getElementById('btn-toggle-theory'),
     theoryBody: document.getElementById('theory-body'),
@@ -942,6 +990,574 @@
     els.btnExportJson.addEventListener('click', handleExportJson);
     els.btnImportJson.addEventListener('click', () => els.inputImportJson.click());
     els.inputImportJson.addEventListener('change', handleImportJsonFile);
+
+    // Top-level Tabs
+    els.mainNavBtns.forEach((btn) => {
+      btn.addEventListener('click', () => setActiveTab(btn.dataset.tab || 'vocab'));
+    });
+
+    // Alphabet Tab Events
+    if (els.spellerInput) {
+      els.spellerInput.addEventListener('input', renderSpellerChips);
+    }
+    if (els.btnSpellPlay) {
+      els.btnSpellPlay.addEventListener('click', toggleSpellSequence);
+    }
+    if (els.spellerChips) {
+      els.spellerChips.addEventListener('click', (e) => {
+        const chip = e.target.closest('.speller-chip');
+        if (!chip) return;
+        stopSpellingSequence();
+        const audio = chip.dataset.audio;
+        const name = chip.dataset.name;
+        if (audio) playBundledOrSpeak(audio, name, chip);
+      });
+    }
+
+    const handleAlphabetGridClick = (e) => {
+      const card = e.target.closest('.letter-card, .digraph-card');
+      if (!card) return;
+      stopSpellingSequence();
+      const audio = card.dataset.audio;
+      const fallbackText = card.dataset.speakText || '';
+      if (audio) playBundledOrSpeak(audio, fallbackText, card);
+    };
+    const handleAlphabetGridKeydown = (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const card = e.target.closest('.letter-card, .digraph-card');
+      if (!card) return;
+      e.preventDefault();
+      stopSpellingSequence();
+      const audio = card.dataset.audio;
+      const fallbackText = card.dataset.speakText || '';
+      if (audio) playBundledOrSpeak(audio, fallbackText, card);
+    };
+
+    [els.alphabetStandardGrid, els.alphabetSpecialGrid, els.digraphsGrid].forEach((grid) => {
+      if (!grid) return;
+      grid.addEventListener('click', handleAlphabetGridClick);
+      grid.addEventListener('keydown', handleAlphabetGridKeydown);
+    });
+
+    // Numbers Tab Events
+    if (els.numberInput) {
+      els.numberInput.addEventListener('input', updateNumberConverter);
+    }
+    if (els.btnNumberRandom) {
+      els.btnNumberRandom.addEventListener('click', () => {
+        const rand = Math.floor(Math.random() * 100001);
+        els.numberInput.value = String(rand);
+        updateNumberConverter();
+      });
+    }
+    if (els.btnNumberSpeak) {
+      els.btnNumberSpeak.addEventListener('click', speakConvertedNumber);
+    }
+    if (els.btnToggleNumberQuiz) {
+      els.btnToggleNumberQuiz.addEventListener('click', () => {
+        setNumberQuizMode(!state.numberQuiz.mode);
+      });
+    }
+    if (els.btnNumQuizReplay) {
+      els.btnNumQuizReplay.addEventListener('click', () => {
+        const cur = state.numberQuiz.current;
+        if (cur) playBundledOrSpeak(cur.audio, cur.german, els.btnNumQuizReplay);
+      });
+    }
+    if (els.numQuizChoices) {
+      els.numQuizChoices.addEventListener('click', (e) => {
+        const btn = e.target.closest('.num-quiz-choice-btn');
+        if (!btn) return;
+        handleNumberQuizAnswer(Number(btn.dataset.value));
+      });
+    }
+    if (els.btnNumQuizNext) {
+      els.btnNumQuizNext.addEventListener('click', loadNextNumberQuiz);
+    }
+    if (els.numberGroupPills) {
+      els.numberGroupPills.addEventListener('click', (e) => {
+        const pill = e.target.closest('.gender-pill');
+        if (!pill) return;
+        state.numberGroupFilter = pill.dataset.group || 'all';
+        els.numberGroupPills.querySelectorAll('.gender-pill').forEach((p) => {
+          p.classList.toggle('is-active', p === pill);
+        });
+        renderNumberGroups();
+      });
+    }
+    if (els.numbersGroupsContainer) {
+      els.numbersGroupsContainer.addEventListener('click', (e) => {
+        const card = e.target.closest('.number-card');
+        if (!card) return;
+        const audio = card.dataset.audio;
+        const text = card.dataset.german || '';
+        if (audio) playBundledOrSpeak(audio, text, card);
+      });
+      els.numbersGroupsContainer.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const card = e.target.closest('.number-card');
+        if (!card) return;
+        e.preventDefault();
+        const audio = card.dataset.audio;
+        const text = card.dataset.german || '';
+        if (audio) playBundledOrSpeak(audio, text, card);
+      });
+    }
+  }
+
+  // Tab Switching
+  function setActiveTab(tab) {
+    state.activeTab = tab;
+    stopSpellingSequence();
+    stopCurrentSpeech();
+
+    els.mainNavBtns.forEach((btn) => {
+      const isMatch = btn.dataset.tab === tab;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', String(isMatch));
+    });
+
+    Object.entries(els.tabPanels).forEach(([key, panel]) => {
+      if (panel) panel.hidden = key !== tab;
+    });
+  }
+
+  // Generic Bundled MP3 -> German Voice/TTS Helper
+  function playBundledOrSpeak(src, fallbackText, el) {
+    stopCurrentSpeech();
+    if (el) {
+      el.classList.add('is-speaking');
+      activeSpeakingEl = el;
+    }
+    if (src) {
+      playAudioSrc(src, el, () => {
+        if (fallbackText) {
+          if (el) {
+            el.classList.add('is-speaking');
+            activeSpeakingEl = el;
+          }
+          speakWithGermanVoiceOrTts(fallbackText, el);
+        }
+      });
+      return;
+    }
+    if (fallbackText) speakWithGermanVoiceOrTts(fallbackText, el);
+  }
+
+  // Alphabet & Speller Logic
+  function renderAlphabetTab() {
+    const letters = state.alphabetData.letters || [];
+    const digraphs = state.alphabetData.digraphs || [];
+
+    const renderLetterCard = (item) => {
+      const specialClass = item.group === 'special' ? 'letter-card--special' : '';
+      const glyph =
+        item.upper === item.lower
+          ? escapeHtml(item.upper)
+          : `${escapeHtml(item.upper)} ${escapeHtml(item.lower)}`;
+
+      return `
+        <article
+          class="letter-card ${specialClass}"
+          data-audio="${escapeHtml(item.audio)}"
+          data-speak-text="${escapeHtml(item.name)}"
+          tabindex="0"
+          role="button"
+          aria-label="Chữ cái ${escapeHtml(item.upper)}: ${escapeHtml(item.viHint)}"
+        >
+          <div class="letter-glyph">${glyph}</div>
+          <div class="letter-ipa">${escapeHtml(item.ipa)}</div>
+          <div class="letter-hint">${escapeHtml(item.viHint)}</div>
+          <div class="letter-phonetic">wie ${escapeHtml(item.phoneticCode)}</div>
+          <div class="letter-example">${escapeHtml(item.example)}</div>
+        </article>
+      `;
+    };
+
+    if (els.alphabetStandardGrid) {
+      els.alphabetStandardGrid.innerHTML = letters
+        .filter((l) => l.group === 'standard')
+        .map(renderLetterCard)
+        .join('');
+    }
+    if (els.alphabetSpecialGrid) {
+      els.alphabetSpecialGrid.innerHTML = letters
+        .filter((l) => l.group === 'special')
+        .map(renderLetterCard)
+        .join('');
+    }
+    if (els.digraphsGrid) {
+      els.digraphsGrid.innerHTML = digraphs
+        .map(
+          (d) => `
+          <article
+            class="digraph-card"
+            data-audio="${escapeHtml(d.audio)}"
+            data-speak-text="${escapeHtml(d.example)}"
+            tabindex="0"
+            role="button"
+            aria-label="Cụm chữ ${escapeHtml(d.combo)}: ${escapeHtml(d.example)}"
+          >
+            <div class="digraph-top">
+              <span class="digraph-combo">${escapeHtml(d.combo)}</span>
+              <span class="digraph-ipa">${escapeHtml(d.ipa)}</span>
+            </div>
+            <div class="digraph-hint">Đọc như: ${escapeHtml(d.viHint)}</div>
+            <div class="digraph-example">${escapeHtml(d.example)} • ${escapeHtml(d.exampleMeaning)}</div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    renderSpellerChips();
+  }
+
+  function mapInputToLetters(text) {
+    const letters = state.alphabetData.letters || [];
+    const byId = new Map(letters.map((l) => [l.id, l]));
+    const result = [];
+
+    for (const ch of String(text || '')) {
+      const lower = ch.toLowerCase();
+      let id = null;
+      if (lower === 'ä') id = 'ae';
+      else if (lower === 'ö') id = 'oe';
+      else if (lower === 'ü') id = 'ue';
+      else if (lower === 'ß') id = 'ss';
+      else if (/^[a-z]$/.test(lower)) id = lower;
+
+      if (id && byId.has(id)) {
+        result.push({ char: ch === 'ß' ? 'ß' : ch.toUpperCase(), letter: byId.get(id) });
+      }
+    }
+    return result;
+  }
+
+  function renderSpellerChips() {
+    if (!els.spellerChips || !els.spellerInput) return;
+    const mapped = mapInputToLetters(els.spellerInput.value);
+    if (mapped.length === 0) {
+      els.spellerChips.innerHTML =
+        '<span class="feature-desc">Nhập chữ cái A–Z, Ä, Ö, Ü, ß để xem từng chữ đánh vần.</span>';
+      return;
+    }
+
+    els.spellerChips.innerHTML = mapped
+      .map(
+        ({ char, letter }, idx) => `
+        <button
+          type="button"
+          class="speller-chip"
+          data-idx="${idx}"
+          data-audio="${escapeHtml(letter.audio)}"
+          data-name="${escapeHtml(letter.name)}"
+          title="Nghe chữ ${escapeHtml(char)}"
+        >
+          <span class="speller-chip-char">${escapeHtml(char)}</span>
+          <span class="speller-chip-name">${escapeHtml(letter.name)}</span>
+        </button>
+      `
+      )
+      .join('');
+  }
+
+  function stopSpellingSequence() {
+    state.spellerRunId += 1;
+    state.isSpelling = false;
+    if (els.btnSpellPlay) els.btnSpellPlay.textContent = 'Đánh vần lần lượt';
+    if (els.spellerChips) {
+      els.spellerChips.querySelectorAll('.speller-chip.is-speaking').forEach((c) => {
+        c.classList.remove('is-speaking');
+      });
+    }
+  }
+
+  function playSingleAudioAsync(src, fallbackText) {
+    return new Promise((resolve) => {
+      const audio = new Audio(src);
+      activeAudio = audio;
+      const done = () => {
+        if (activeAudio === audio) activeAudio = null;
+        resolve();
+      };
+      audio.addEventListener('ended', done, { once: true });
+      audio.addEventListener(
+        'error',
+        () => {
+          done();
+          if (fallbackText) speakWithGermanVoiceOrTts(fallbackText, null);
+        },
+        { once: true }
+      );
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => done());
+      }
+    });
+  }
+
+  async function toggleSpellSequence() {
+    if (state.isSpelling) {
+      stopSpellingSequence();
+      stopCurrentSpeech();
+      return;
+    }
+
+    renderSpellerChips();
+    const chips = Array.from(els.spellerChips.querySelectorAll('.speller-chip'));
+    if (chips.length === 0) {
+      showToast('Vui lòng nhập ít nhất 1 chữ cái tiếng Đức.');
+      return;
+    }
+
+    stopCurrentSpeech();
+    const runId = ++state.spellerRunId;
+    state.isSpelling = true;
+    els.btnSpellPlay.textContent = 'Dừng đánh vần';
+
+    for (const chip of chips) {
+      if (state.spellerRunId !== runId) break;
+      chip.classList.add('is-speaking');
+      await playSingleAudioAsync(chip.dataset.audio, chip.dataset.name);
+      chip.classList.remove('is-speaking');
+      if (state.spellerRunId !== runId) break;
+      await new Promise((r) => setTimeout(r, 120));
+    }
+
+    if (state.spellerRunId === runId) {
+      stopSpellingSequence();
+    }
+  }
+
+  // Numbers 0..100,000 Pure-JS Converter & Tab Logic
+  const ONES = [
+    'null',
+    'eins',
+    'zwei',
+    'drei',
+    'vier',
+    'fünf',
+    'sechs',
+    'sieben',
+    'acht',
+    'neun',
+    'zehn',
+    'elf',
+    'zwölf',
+    'dreizehn',
+    'vierzehn',
+    'fünfzehn',
+    'sechzehn',
+    'siebzehn',
+    'achtzehn',
+    'neunzehn',
+  ];
+
+  const TENS = {
+    20: 'zwanzig',
+    30: 'dreißig',
+    40: 'vierzig',
+    50: 'fünfzig',
+    60: 'sechzig',
+    70: 'siebzig',
+    80: 'achtzig',
+    90: 'neunzig',
+  };
+
+  function convertUnder100(n, isPrefix) {
+    if (n === 1) return { word: isPrefix ? 'ein' : 'eins', parts: [isPrefix ? 'ein' : 'eins'] };
+    if (n < 20) return { word: ONES[n], parts: [ONES[n]] };
+    const ten = Math.floor(n / 10) * 10;
+    const unit = n % 10;
+    if (unit === 0) return { word: TENS[ten], parts: [TENS[ten]] };
+    const unitWord = unit === 1 ? 'ein' : ONES[unit];
+    return {
+      word: `${unitWord}und${TENS[ten]}`,
+      parts: [unitWord, 'und', TENS[ten]],
+    };
+  }
+
+  function convertUnder1000(n, isPrefix) {
+    if (n < 100) return convertUnder100(n, isPrefix);
+    const hundreds = Math.floor(n / 100);
+    const rest = n % 100;
+    const hPrefix = hundreds === 1 ? 'ein' : ONES[hundreds];
+    const parts = [hPrefix, 'hundert'];
+    let word = `${hPrefix}hundert`;
+    if (rest > 0) {
+      const sub = convertUnder100(rest, isPrefix);
+      word += sub.word;
+      parts.push(...sub.parts);
+    }
+    return { word, parts };
+  }
+
+  function numberToGermanWithBreakdown(raw) {
+    const n = Math.floor(Number(raw));
+    if (!Number.isFinite(n) || n < 0 || n > 100000) return null;
+    if (n === 0) return { word: 'null', breakdown: 'null' };
+    if (n < 1000) {
+      const res = convertUnder1000(n, false);
+      return { word: res.word, breakdown: res.parts.join(' · ') };
+    }
+    const thousands = Math.floor(n / 1000);
+    const rest = n % 1000;
+    const tSub = convertUnder1000(thousands, true);
+    const parts = [...tSub.parts, 'tausend'];
+    let word = `${tSub.word}tausend`;
+    if (rest > 0) {
+      const rSub = convertUnder1000(rest, false);
+      word += rSub.word;
+      parts.push(...rSub.parts);
+    }
+    return { word, breakdown: parts.join(' · ') };
+  }
+
+  function formatGermanNumber(n) {
+    return Number(n).toLocaleString('de-DE');
+  }
+
+  function updateNumberConverter() {
+    if (!els.numberInput || !els.converterGerman || !els.converterBreakdown) return;
+    const val = Number(els.numberInput.value);
+    const res = numberToGermanWithBreakdown(val);
+    if (!res) {
+      els.converterGerman.textContent = 'Nhập số nguyên từ 0 đến 100.000';
+      els.converterBreakdown.textContent = '—';
+      return;
+    }
+    els.converterGerman.textContent = res.word;
+    els.converterBreakdown.textContent = res.breakdown;
+  }
+
+  function speakConvertedNumber() {
+    const n = Math.floor(Number(els.numberInput.value));
+    const res = numberToGermanWithBreakdown(n);
+    if (!res) {
+      showToast('Vui lòng nhập số từ 0 đến 100.000.');
+      return;
+    }
+    const bundled = (state.numbersData.numbers || []).find((item) => item.value === n);
+    playBundledOrSpeak(bundled ? bundled.audio : null, res.word, els.btnNumberSpeak);
+  }
+
+  function renderNumberGroups() {
+    if (!els.numbersGroupsContainer) return;
+    const groups = state.numbersData.groups || [];
+    const numbers = state.numbersData.numbers || [];
+
+    const visibleGroups =
+      state.numberGroupFilter === 'all'
+        ? groups
+        : groups.filter((g) => g.id === state.numberGroupFilter);
+
+    els.numbersGroupsContainer.innerHTML = visibleGroups
+      .map((group) => {
+        const items = numbers.filter((n) => n.group === group.id);
+        const cardsHtml = items
+          .map(
+            (item) => `
+            <article
+              class="number-card"
+              data-audio="${escapeHtml(item.audio)}"
+              data-german="${escapeHtml(item.german)}"
+              tabindex="0"
+              role="button"
+              aria-label="Số ${escapeHtml(item.display)}: ${escapeHtml(item.german)}"
+            >
+              <div class="number-value">${escapeHtml(item.display)}</div>
+              <div class="number-german">${escapeHtml(item.german)}</div>
+              <div class="number-breakdown">${escapeHtml(item.breakdown)}</div>
+              <div class="number-ipa">${escapeHtml(item.ipa)}</div>
+            </article>
+          `
+          )
+          .join('');
+
+        return `
+          <section class="number-group-section">
+            <h3 class="number-group-title">${escapeHtml(group.title)}</h3>
+            <p class="number-group-note">${escapeHtml(group.note)}</p>
+            <div class="numbers-grid">${cardsHtml}</div>
+          </section>
+        `;
+      })
+      .join('');
+  }
+
+  function setNumberQuizMode(enabled) {
+    state.numberQuiz.mode = enabled;
+    els.numberQuizPanel.hidden = !enabled;
+    els.numbersBrowsePanel.hidden = enabled;
+    els.btnToggleNumberQuiz.textContent = enabled ? 'Xem bảng số' : 'Luyện nghe số';
+    if (enabled) {
+      loadNextNumberQuiz();
+    }
+  }
+
+  function updateNumberQuizScore() {
+    els.numQuizScore.textContent = `${state.numberQuiz.correct} / ${state.numberQuiz.total}`;
+    els.numQuizStreak.textContent = String(state.numberQuiz.streak);
+  }
+
+  function loadNextNumberQuiz() {
+    const pool = state.numbersData.numbers || [];
+    if (pool.length < 4) return;
+
+    const target = pool[Math.floor(Math.random() * pool.length)];
+    const distractors = shuffleArray(pool.filter((x) => x.value !== target.value)).slice(0, 3);
+    const choices = shuffleArray([target, ...distractors]);
+
+    state.numberQuiz.current = target;
+    state.numberQuiz.answered = false;
+
+    els.numQuizFeedback.hidden = true;
+    els.numQuizFeedback.classList.remove('is-correct', 'is-wrong');
+    els.btnNumQuizNext.hidden = true;
+
+    els.numQuizChoices.innerHTML = choices
+      .map(
+        (c) => `
+        <button type="button" class="num-quiz-choice-btn" data-value="${c.value}">
+          ${escapeHtml(c.display)}
+        </button>
+      `
+      )
+      .join('');
+
+    playBundledOrSpeak(target.audio, target.german, els.btnNumQuizReplay);
+  }
+
+  function handleNumberQuizAnswer(chosenValue) {
+    if (state.numberQuiz.answered || !state.numberQuiz.current) return;
+    state.numberQuiz.answered = true;
+    const cur = state.numberQuiz.current;
+    const isCorrect = chosenValue === cur.value;
+
+    state.numberQuiz.total += 1;
+    if (isCorrect) {
+      state.numberQuiz.correct += 1;
+      state.numberQuiz.streak += 1;
+    } else {
+      state.numberQuiz.streak = 0;
+    }
+    updateNumberQuizScore();
+
+    els.numQuizChoices.querySelectorAll('.num-quiz-choice-btn').forEach((btn) => {
+      btn.disabled = true;
+      const val = Number(btn.dataset.value);
+      if (val === cur.value) btn.classList.add('is-correct');
+      else if (val === chosenValue && !isCorrect) btn.classList.add('is-wrong');
+    });
+
+    els.numQuizFeedback.hidden = false;
+    els.numQuizFeedback.classList.add(isCorrect ? 'is-correct' : 'is-wrong');
+    els.numQuizFeedback.textContent = isCorrect
+      ? `Chính xác! ${cur.display} = ${cur.german}`
+      : `Chưa đúng — Đáp án là: ${cur.display} (${cur.german})`;
+
+    els.btnNumQuizNext.hidden = false;
   }
 
   // Initialization
@@ -949,16 +1565,31 @@
     bindEvents();
     state.customWords = loadCustomWords();
 
-    try {
-      const res = await fetch('words.json', { cache: 'no-cache' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
+    const [wordsRes, alphaRes, numsRes] = await Promise.allSettled([
+      fetch('words.json', { cache: 'no-cache' }),
+      fetch('alphabet.json', { cache: 'no-cache' }),
+      fetch('numbers.json', { cache: 'no-cache' }),
+    ]);
+
+    if (wordsRes.status === 'fulfilled' && wordsRes.value.ok) {
+      const data = await wordsRes.value.json();
       if (Array.isArray(data)) {
         state.baseWords = data.map((w, i) => normalizeWordRecord(w, i)).filter(Boolean);
       }
-    } catch (err) {
-      console.warn('Could not load words.json:', err);
+    } else {
       showToast('Không thể tải words.json — đang dùng dữ liệu cục bộ.');
+    }
+
+    if (alphaRes.status === 'fulfilled' && alphaRes.value.ok) {
+      state.alphabetData = await alphaRes.value.json();
+      renderAlphabetTab();
+    }
+
+    if (numsRes.status === 'fulfilled' && numsRes.value.ok) {
+      state.numbersData = await numsRes.value.json();
+      renderNumberGroups();
+      updateNumberConverter();
+      updateNumberQuizScore();
     }
 
     rebuildWordList();

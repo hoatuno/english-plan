@@ -32,6 +32,45 @@
       </div>
     </header>
 
+    <!-- Top-Level Navigation Tabs -->
+    <nav class="main-nav" role="tablist" aria-label="Chuyển đổi mục học">
+      <button
+        type="button"
+        id="nav-tab-vocab"
+        class="main-nav-btn is-active"
+        role="tab"
+        aria-selected="true"
+        aria-controls="tab-vocab"
+        data-tab="vocab"
+      >
+        Từ vựng (Giống)
+      </button>
+      <button
+        type="button"
+        id="nav-tab-alphabet"
+        class="main-nav-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="tab-alphabet"
+        data-tab="alphabet"
+      >
+        Chữ cái (Đánh vần)
+      </button>
+      <button
+        type="button"
+        id="nav-tab-numbers"
+        class="main-nav-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="tab-numbers"
+        data-tab="numbers"
+      >
+        Số đếm (1 – 100.000)
+      </button>
+    </nav>
+
+    <!-- TAB 1: Vocabulary & Gender -->
+    <div id="tab-vocab" class="tab-panel" role="tabpanel" aria-labelledby="nav-tab-vocab">
     <!-- Theory & Memory Tips Section (First section below header/legend) -->
     <section class="theory-card" aria-labelledby="theory-heading">
       <div class="theory-header">
@@ -322,6 +361,126 @@
         </div>
       </section>
     </main>
+    </div><!-- /#tab-vocab -->
+
+    <!-- TAB 2: Alphabet & Spelling -->
+    <section id="tab-alphabet" class="tab-panel" role="tabpanel" aria-labelledby="nav-tab-alphabet" hidden>
+      <!-- Interactive Word Speller -->
+      <div class="feature-card">
+        <div class="feature-card-head">
+          <h2 class="feature-title">Tập đánh vần tên / từ bất kỳ</h2>
+          <p class="feature-desc">Nhập chữ tiếng Đức (hỗ trợ Ä, Ö, Ü, ß) để nghe đánh vần từng chữ cái.</p>
+        </div>
+        <div class="speller-controls">
+          <input
+            type="text"
+            id="speller-input"
+            class="form-input speller-input"
+            placeholder="Nhập tên hoặc từ (VD: TUNG, BERLIN, MÜNCHEN)..."
+            autocomplete="off"
+          />
+          <button type="button" id="btn-spell-play" class="action-btn action-btn--primary speller-play-btn">
+            Đánh vần lần lượt
+          </button>
+        </div>
+        <div id="speller-chips" class="speller-chips" aria-live="polite"></div>
+      </div>
+
+      <!-- 26 Standard Letters -->
+      <div class="section-block">
+        <h3 class="section-heading">26 chữ cái cơ bản (A – Z)</h3>
+        <div id="alphabet-standard-grid" class="alphabet-grid"></div>
+      </div>
+
+      <!-- 4 Special Letters -->
+      <div class="section-block">
+        <h3 class="section-heading">4 chữ cái đặc biệt (Umlaut &amp; Eszett: Ä, Ö, Ü, ß)</h3>
+        <div id="alphabet-special-grid" class="alphabet-grid alphabet-grid--special"></div>
+      </div>
+
+      <!-- 10 Digraphs -->
+      <div class="section-block">
+        <h3 class="section-heading">10 cụm chữ ghép hay gặp (Digraphs)</h3>
+        <div id="digraphs-grid" class="digraphs-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Numbers 1 - 100,000 -->
+    <section id="tab-numbers" class="tab-panel" role="tabpanel" aria-labelledby="nav-tab-numbers" hidden>
+      <!-- Interactive Number-to-German Converter -->
+      <div class="feature-card">
+        <div class="feature-card-head feature-card-head--row">
+          <div>
+            <h2 class="feature-title">Thử đọc số bất kỳ (0 – 100.000)</h2>
+            <p class="feature-desc">Nhập số nguyên bất kỳ để xem cách ghép từ &amp; nghe phát âm chuẩn tiếng Đức.</p>
+          </div>
+          <button type="button" id="btn-toggle-number-quiz" class="action-btn">
+            Luyện nghe số
+          </button>
+        </div>
+
+        <div class="number-converter-row">
+          <input
+            type="number"
+            id="number-input"
+            class="form-input number-input"
+            min="0"
+            max="100000"
+            step="1"
+            value="42"
+            aria-label="Nhập số từ 0 đến 100000"
+          />
+          <button type="button" id="btn-number-random" class="action-btn">
+            🎲 Số ngẫu nhiên
+          </button>
+          <button type="button" id="btn-number-speak" class="action-btn action-btn--primary">
+            Nghe phát âm
+          </button>
+        </div>
+
+        <div id="number-converter-result" class="converter-result">
+          <div id="converter-german" class="converter-german">zweiundvierzig</div>
+          <div id="converter-breakdown" class="converter-breakdown">zwei · und · vierzig</div>
+        </div>
+      </div>
+
+      <!-- Mini Counting Practice Mode -->
+      <div id="number-quiz-panel" class="feature-card number-quiz-panel" hidden>
+        <div class="quiz-scoreboard">
+          <div class="score-stat">
+            <span class="score-label">Điểm số</span>
+            <span class="score-value" id="num-quiz-score">0 / 0</span>
+          </div>
+          <div class="score-stat">
+            <span class="score-label">Chuỗi đúng</span>
+            <span class="score-value" id="num-quiz-streak">0</span>
+          </div>
+          <button type="button" id="btn-num-quiz-replay" class="action-btn action-btn--primary">
+            🔊 Nghe lại
+          </button>
+        </div>
+
+        <p class="num-quiz-prompt">Nghe phát âm và chọn đúng con số:</p>
+        <div id="num-quiz-choices" class="num-quiz-choices"></div>
+        <div id="num-quiz-feedback" class="quiz-feedback" hidden></div>
+        <button type="button" id="btn-num-quiz-next" class="quiz-next-btn" hidden>
+          Số tiếp theo &rarr;
+        </button>
+      </div>
+
+      <!-- Numbers Table & Group Filters -->
+      <div id="numbers-browse-panel">
+        <div class="number-group-pills" id="number-group-pills" role="group" aria-label="Lọc nhóm số">
+          <button type="button" class="gender-pill is-active" data-group="all">Tất cả</button>
+          <button type="button" class="gender-pill" data-group="0-20">0 – 20</button>
+          <button type="button" class="gender-pill" data-group="21-99">21 – 99</button>
+          <button type="button" class="gender-pill" data-group="100-999">100 – 999</button>
+          <button type="button" class="gender-pill" data-group="1000-100000">1.000 – 100.000</button>
+        </div>
+
+        <div id="numbers-groups-container" class="numbers-groups-container"></div>
+      </div>
+    </section>
   </div>
 
   <!-- Add Word Modal -->

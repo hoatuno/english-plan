@@ -1295,8 +1295,488 @@ body {
   text-align: center;
 }
 
+/* Top-Level Navigation Tabs */
+.main-nav {
+  position: sticky;
+  top: 6px;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  background: rgba(243, 239, 234, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 5px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.main-nav-btn {
+  min-height: 42px;
+  padding: 6px 4px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.main-nav-btn.is-active {
+  background: var(--text-primary);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+/* Shared Feature Card & Section Blocks (Alphabet & Numbers) */
+.feature-card {
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.feature-card-head {
+  margin-bottom: 10px;
+}
+
+.feature-card-head--row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.feature-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.feature-desc {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.section-block {
+  margin-bottom: 20px;
+}
+
+.section-heading {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+/* Tab 2: Alphabet & Word Speller */
+.speller-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.speller-input {
+  width: 100%;
+  font-weight: 600;
+}
+
+.speller-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.speller-chip {
+  min-width: 44px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-cream);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.speller-chip-char {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.speller-chip-name {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.speller-chip.is-speaking {
+  background: var(--der-bg);
+  border-color: var(--der-accent);
+  transform: scale(1.06);
+}
+
+.alphabet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.letter-card {
+  min-width: 0;
+  background: var(--surface-white);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.letter-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.letter-card--special {
+  background: #FFFBEB;
+  border-color: #FCD34D;
+}
+
+.letter-card:active,
+.letter-card.is-speaking {
+  transform: scale(0.97);
+  border-color: var(--der-accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.letter-glyph {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.letter-ipa {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.letter-hint {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--der-dark);
+  line-height: 1.25;
+}
+
+.letter-phonetic {
+  font-size: 0.66rem;
+  color: var(--text-muted);
+}
+
+.letter-example {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.digraphs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.digraph-card {
+  min-width: 0;
+  background: var(--surface-white);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.digraph-card:active,
+.digraph-card.is-speaking {
+  transform: scale(0.98);
+  border-color: var(--der-accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.digraph-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.digraph-combo {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--der-dark);
+}
+
+.digraph-ipa {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.digraph-hint {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.digraph-example {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+/* Tab 3: Numbers 1 - 100,000 */
+.number-converter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.number-input {
+  flex: 1 1 120px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.converter-result {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-cream);
+  border: 1px solid var(--border-subtle);
+}
+
+.converter-german {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--der-dark);
+  overflow-wrap: anywhere;
+}
+
+.converter-breakdown {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.number-quiz-panel[hidden],
+#numbers-browse-panel[hidden] {
+  display: none;
+}
+
+.num-quiz-prompt {
+  margin: 12px 0 8px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.num-quiz-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.num-quiz-choice-btn {
+  min-height: 54px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-cream);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.num-quiz-choice-btn.is-correct {
+  background: #DCFCE7;
+  border-color: var(--das-accent);
+  color: #166534;
+}
+
+.num-quiz-choice-btn.is-wrong {
+  background: #FEE2E2;
+  border-color: var(--die-accent);
+  color: #991B1B;
+}
+
+.number-group-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.numbers-groups-container {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.number-group-section {
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 14px 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.number-group-title {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.number-group-note {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.number-card {
+  min-width: 0;
+  background: var(--bg-cream);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.number-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.number-card:active,
+.number-card.is-speaking {
+  transform: scale(0.98);
+  border-color: var(--der-accent);
+  background: var(--der-bg);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.number-value {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.number-german {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--der-dark);
+  overflow-wrap: anywhere;
+}
+
+.number-breakdown {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.number-ipa {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
 /* Tablet & Desktop Breakpoints */
 @media (min-width: 640px) {
+  .main-nav-btn {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+  }
+
+  .speller-controls {
+    flex-direction: row;
+  }
+
+  .speller-play-btn {
+    flex: 0 0 auto;
+  }
+
+  .alphabet-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .alphabet-grid--special {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .digraphs-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .numbers-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .num-quiz-choices {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .app-shell {
     padding: 24px 20px 64px;
   }
@@ -1405,6 +1885,22 @@ body {
 }
 
 @media (min-width: 960px) {
+  .alphabet-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .alphabet-grid--special {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .digraphs-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .numbers-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
   .gender-columns {
     gap: 16px;
   }
